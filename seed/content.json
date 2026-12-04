@@ -1,0 +1,1694 @@
+{
+  "version": 1,
+  "media": {
+    "hero": {
+      "file": "media/seiten/hero.jpg",
+      "alt": "Platzhalter: Ensemble auf einer Bühne in violettem Licht",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Seitenbilder"
+      ]
+    },
+    "plakat": {
+      "file": "media/seiten/plakat.jpg",
+      "alt": "Platzhalter für das Konzertplakat 2027",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Seitenbilder",
+        "Plakat"
+      ]
+    },
+    "mitmachen": {
+      "file": "media/seiten/mitmachen.jpg",
+      "alt": "Platzhalter: Gruppe beim Proben",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Seitenbilder"
+      ]
+    },
+    "spenden": {
+      "file": "media/seiten/spenden.jpg",
+      "alt": "Platzhalter: Gruppe mit Spendenscheck",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Seitenbilder"
+      ]
+    },
+    "finale": {
+      "file": "media/seiten/finale.jpg",
+      "alt": "Platzhalter: Schlussapplaus im Gegenlicht",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Seitenbilder"
+      ]
+    },
+    "probe": {
+      "file": "media/seiten/probe.jpg",
+      "alt": "Platzhalter: Gruppenfoto vom Probenwochenende",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Seitenbilder"
+      ]
+    },
+    "g2026_1": {
+      "file": "media/galerie/2026/g2026-1.jpg",
+      "alt": "Platzhalter: Konzertfoto 2026, Nr. 1",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2026"
+      ]
+    },
+    "g2026_2": {
+      "file": "media/galerie/2026/g2026-2.jpg",
+      "alt": "Platzhalter: Konzertfoto 2026, Nr. 2",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2026"
+      ]
+    },
+    "g2026_3": {
+      "file": "media/galerie/2026/g2026-3.jpg",
+      "alt": "Platzhalter: Konzertfoto 2026, Nr. 3",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2026"
+      ]
+    },
+    "g2026_4": {
+      "file": "media/galerie/2026/g2026-4.jpg",
+      "alt": "Platzhalter: Konzertfoto 2026, Nr. 4",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2026"
+      ]
+    },
+    "g2026_5": {
+      "file": "media/galerie/2026/g2026-5.jpg",
+      "alt": "Platzhalter: Konzertfoto 2026, Nr. 5",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2026"
+      ]
+    },
+    "g2026_6": {
+      "file": "media/galerie/2026/g2026-6.jpg",
+      "alt": "Platzhalter: Konzertfoto 2026, Nr. 6",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2026"
+      ]
+    },
+    "g2025_1": {
+      "file": "media/galerie/2025/g2025-1.jpg",
+      "alt": "Platzhalter: Konzertfoto 2025, Nr. 1",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2025"
+      ]
+    },
+    "g2025_2": {
+      "file": "media/galerie/2025/g2025-2.jpg",
+      "alt": "Platzhalter: Konzertfoto 2025, Nr. 2",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2025"
+      ]
+    },
+    "g2025_3": {
+      "file": "media/galerie/2025/g2025-3.jpg",
+      "alt": "Platzhalter: Konzertfoto 2025, Nr. 3",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2025"
+      ]
+    },
+    "g2025_4": {
+      "file": "media/galerie/2025/g2025-4.jpg",
+      "alt": "Platzhalter: Konzertfoto 2025, Nr. 4",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2025"
+      ]
+    },
+    "g2025_5": {
+      "file": "media/galerie/2025/g2025-5.jpg",
+      "alt": "Platzhalter: Konzertfoto 2025, Nr. 5",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Galerie",
+        "Konzert 2025"
+      ]
+    },
+    "portrait1": {
+      "file": "media/ensemble/portrait1.jpg",
+      "alt": "Platzhalter: Porträt 1 aus dem Ensemble",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Ensemble",
+        "Porträts"
+      ]
+    },
+    "portrait2": {
+      "file": "media/ensemble/portrait2.jpg",
+      "alt": "Platzhalter: Porträt 2 aus dem Ensemble",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Ensemble",
+        "Porträts"
+      ]
+    },
+    "portrait3": {
+      "file": "media/ensemble/portrait3.jpg",
+      "alt": "Platzhalter: Porträt 3 aus dem Ensemble",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Ensemble",
+        "Porträts"
+      ]
+    },
+    "portrait4": {
+      "file": "media/ensemble/portrait4.jpg",
+      "alt": "Platzhalter: Porträt 4 aus dem Ensemble",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Ensemble",
+        "Porträts"
+      ]
+    },
+    "portrait5": {
+      "file": "media/ensemble/portrait5.jpg",
+      "alt": "Platzhalter: Porträt 5 aus dem Ensemble",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Ensemble",
+        "Porträts"
+      ]
+    },
+    "portrait6": {
+      "file": "media/ensemble/portrait6.jpg",
+      "alt": "Platzhalter: Porträt 6 aus dem Ensemble",
+      "credit": "Demo-Platzhalter",
+      "tags": [
+        "Ensemble",
+        "Porträts"
+      ]
+    },
+    "logo": {
+      "file": "media/brand/logo.svg",
+      "alt": "Logo der Musicalbühne Musterstadt (Demo)",
+      "tags": [
+        "Logo"
+      ]
+    },
+    "satzung": {
+      "file": "files/mustersatzung.pdf",
+      "alt": "Satzung (Muster)",
+      "tags": [
+        "Dokumente"
+      ]
+    },
+    "beitritt": {
+      "file": "files/beitrittserklaerung.pdf",
+      "alt": "Beitrittserklärung (Muster)",
+      "tags": [
+        "Dokumente"
+      ]
+    }
+  },
+  "docs": {
+    "site": {
+      "club": {
+        "name": "Musicalbühne Musterstadt",
+        "legalName": "Musicalbühne Musterstadt e.V.",
+        "email": "info@example.org",
+        "foundingYear": "2010"
+      },
+      "address": {
+        "street": "Musterstraße 1",
+        "zip": "12345",
+        "city": "Musterstadt"
+      },
+      "board": [
+        {
+          "name": "Erika Mustermann",
+          "role": "1. Vorsitzende"
+        },
+        {
+          "name": "Max Mustermann",
+          "role": "2. Vorsitzender"
+        }
+      ],
+      "register": {
+        "court": "Amtsgericht Musterstadt",
+        "number": "VR 12345"
+      },
+      "links": {
+        "shopUrl": "https://tickets.example.org"
+      },
+      "social": [
+        {
+          "label": "Instagram",
+          "icon": "instagram",
+          "url": "https://www.instagram.com/"
+        },
+        {
+          "label": "Facebook",
+          "icon": "facebook",
+          "url": "https://www.facebook.com/"
+        }
+      ],
+      "rehearsal": {
+        "weekday": "Mittwoch",
+        "time": "19:30 – 22:00 Uhr",
+        "place": "Aula der Musterschule",
+        "address": "Schulweg 2, 12345 Musterstadt"
+      },
+      "venue": {
+        "name": "Stadthalle Musterstadt",
+        "street": "Am Markt 5",
+        "zip": "12345",
+        "city": "Musterstadt",
+        "mapsUrl": "https://www.openstreetmap.org/"
+      },
+      "charity": {
+        "campaign": "Musik für Kinder",
+        "partner": "Kinderhilfe Musterstadt e.V.",
+        "raised": "12.500 €",
+        "holder": "Kinderhilfe Musterstadt e.V.",
+        "bank": "Musterbank",
+        "bic": "COBADEFFXXX",
+        "iban": "DE89 3704 0044 0532 0130 00"
+      },
+      "privacy": {
+        "hostingProvider": "",
+        "logRetentionDays": 14
+      }
+    },
+    "season": {
+      "title": "Musicalnacht 2027",
+      "year": "2027",
+      "tagline": "Vom Broadway ins West End",
+      "intro": "Zwei Halbzeiten, viele Hits: unser Programm für die neue Spielzeit (Beispieltext).",
+      "saleStart": "2027-01-15T10:00:00+01:00",
+      "durationMinutes": 150,
+      "poster": "@media:plakat",
+      "posterAlt": "Platzhalter für das Konzertplakat 2027",
+      "program": [
+        {
+          "part": "1. Halbzeit",
+          "title": "Broadway-Klassiker",
+          "text": "Große Melodien aus fünf Jahrzehnten Musicalgeschichte."
+        },
+        {
+          "part": "2. Halbzeit",
+          "title": "Hits aus dem West End",
+          "text": "Moderne Musicals mit Liveband, Tanz und Gänsehaut."
+        }
+      ],
+      "shows": [
+        {
+          "start": "2027-06-12T19:00:00+02:00",
+          "soldOut": false,
+          "ticketUrl": "",
+          "note": ""
+        },
+        {
+          "start": "2027-06-13T17:00:00+02:00",
+          "soldOut": false,
+          "ticketUrl": "",
+          "note": ""
+        },
+        {
+          "start": "2027-06-19T19:00:00+02:00",
+          "soldOut": false,
+          "ticketUrl": "",
+          "note": ""
+        }
+      ]
+    },
+    "navigation": {
+      "main": [
+        {
+          "label": "Aktuelles",
+          "href": "/aktuelles"
+        },
+        {
+          "label": "Tickets & Termine",
+          "href": "/termine"
+        },
+        {
+          "label": "Über uns",
+          "href": "/ueber-uns"
+        },
+        {
+          "label": "Galerie",
+          "href": "/galerie"
+        },
+        {
+          "label": "Mitmachen",
+          "href": "/mitmachen"
+        },
+        {
+          "label": "Wir helfen",
+          "href": "/wir-helfen"
+        },
+        {
+          "label": "Kontakt",
+          "href": "/kontakt"
+        }
+      ],
+      "cta": {
+        "show": true,
+        "label": "Tickets",
+        "href": "shop",
+        "menuLabel": "Tickets kaufen"
+      },
+      "footerColumns": [
+        {
+          "title": "Entdecken",
+          "useMainNav": true,
+          "links": [],
+          "subTitle": "",
+          "subText": ""
+        },
+        {
+          "title": "Tickets",
+          "useMainNav": false,
+          "links": [
+            {
+              "label": "Ticketshop",
+              "href": "shop"
+            },
+            {
+              "label": "Termine {{jahr}}",
+              "href": "/termine"
+            },
+            {
+              "label": "Alle Termine in den Kalender",
+              "href": "kalender"
+            }
+          ],
+          "subTitle": "Proben",
+          "subText": "Jeden {{probentag}}, {{probenzeit}}\n{{probenort}}"
+        },
+        {
+          "title": "Kontakt",
+          "useMainNav": false,
+          "links": [
+            {
+              "label": "Kontaktformular",
+              "href": "/kontakt"
+            },
+            {
+              "label": "{{email}}",
+              "href": "email"
+            },
+            {
+              "label": "Mitmachen",
+              "href": "/mitmachen"
+            }
+          ],
+          "subTitle": "",
+          "subText": ""
+        }
+      ],
+      "legal": [
+        {
+          "label": "Impressum",
+          "href": "/impressum"
+        },
+        {
+          "label": "Datenschutz",
+          "href": "/datenschutz"
+        }
+      ],
+      "footerAddress": true,
+      "footerSocial": true
+    },
+    "theme": {
+      "logo": "@media:logo",
+      "headerSubtitle": "Demo-Seite"
+    },
+    "seo": {
+      "defaults": {
+        "description": "Demo-Seite: ein erfundener Musicalverein mit Ensemble, Liveband und jährlichen Konzerten.",
+        "shareImage": ""
+      }
+    },
+    "contact": {
+      "enabled": true,
+      "recipients": [
+        {
+          "label": "Allgemeine Anfrage",
+          "email": "info@example.org",
+          "key": "allgemein"
+        },
+        {
+          "label": "Tickets & Konzerte",
+          "email": "tickets@example.org",
+          "key": "tickets"
+        },
+        {
+          "label": "Mitsingen & Schnupperproben",
+          "email": "ensemble@example.org",
+          "key": "aktiv"
+        },
+        {
+          "label": "Fördermitgliedschaft & Spenden",
+          "email": "foerdern@example.org",
+          "key": "foerdern"
+        }
+      ],
+      "subjectPrefix": "[Kontaktformular]",
+      "successMessage": "Danke für deine Nachricht! Wir haben dir eine Eingangsbestätigung geschickt und melden uns so schnell wie möglich.",
+      "privacyNote": "<p>Wir verwenden deine Angaben nur, um deine Anfrage zu beantworten. Mehr dazu in unserer <a href=\"/datenschutz\">Datenschutzerklärung</a>.</p>",
+      "confirmation": {
+        "enabled": true,
+        "subject": "Deine Nachricht an die Musicalbühne Musterstadt",
+        "text": "Hallo {{name}},\n\nvielen Dank für deine Nachricht zum Thema „{{thema}}“! Sie ist bei uns angekommen und wir melden uns so schnell wie möglich bei dir.\n\nDiese E-Mail wurde automatisch verschickt – bitte antworte nicht darauf.\n\nViele Grüße\n{{verein}}",
+        "includeCopy": false
+      }
+    },
+    "gallery": {
+      "showYearNav": true,
+      "albums": [
+        {
+          "title": "Konzerte 2026",
+          "navLabel": "2026",
+          "credits": "Demo-Platzhalter",
+          "subtitle": "",
+          "images": [
+            "@media:g2026_1",
+            "@media:g2026_2",
+            "@media:g2026_3",
+            "@media:g2026_4",
+            "@media:g2026_5",
+            "@media:g2026_6"
+          ],
+          "placeholders": 2
+        },
+        {
+          "title": "Konzerte 2025",
+          "navLabel": "2025",
+          "credits": "Demo-Platzhalter",
+          "subtitle": "",
+          "images": [
+            "@media:g2025_1",
+            "@media:g2025_2",
+            "@media:g2025_3",
+            "@media:g2025_4",
+            "@media:g2025_5"
+          ],
+          "placeholders": 3
+        },
+        {
+          "title": "Archiv",
+          "navLabel": "Archiv",
+          "credits": "",
+          "subtitle": "Ältere Spielzeiten – Fotos folgen",
+          "images": [],
+          "placeholders": 6
+        }
+      ]
+    },
+    "redirects": {
+      "items": [
+        {
+          "from": "/home",
+          "to": "/"
+        },
+        {
+          "from": "/news",
+          "to": "/aktuelles"
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "slug": "",
+      "title": "Musicalbühne Musterstadt e.V. – Demo-Seite",
+      "system": "home",
+      "shareImage": "@media:plakat",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "large",
+          "image": "@media:hero",
+          "eyebrow": "{{saison}} · {{spielort}}",
+          "accent": "Demo",
+          "title": "Musicalbühne Musterstadt",
+          "lead": "{{motto}} – drei Musical-Abende im Juni {{jahr}}. Alle Inhalte dieser Seite sind Beispiele.",
+          "saleStatus": true,
+          "buttons": [
+            {
+              "label": "Tickets sichern",
+              "href": "shop",
+              "style": "primary",
+              "icon": "ticket"
+            },
+            {
+              "label": "Alle Termine",
+              "href": "/termine",
+              "style": "secondary",
+              "icon": ""
+            }
+          ],
+          "meta": true
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Programm",
+          "title": "Zwei Halbzeiten voller Musical-Hits",
+          "main": [
+            {
+              "type": "program",
+              "showIntro": true
+            }
+          ],
+          "aside": [
+            {
+              "type": "poster",
+              "lightbox": true
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "programm"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Tickets & Termine",
+          "title": "Termine {{jahr}}",
+          "actions": [
+            {
+              "label": "In den Kalender",
+              "href": "kalender",
+              "style": "secondary",
+              "icon": "calendar-plus"
+            },
+            {
+              "label": "Zum Ticketshop",
+              "href": "shop",
+              "style": "primary",
+              "icon": "ticket"
+            }
+          ],
+          "main": [
+            {
+              "type": "dates",
+              "note": "… in der {{spielort}}. Wir freuen uns auf euch!"
+            }
+          ],
+          "look": {
+            "style": "alt",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "termine"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "two-reverse",
+          "eyebrow": "Über uns",
+          "title": "Hallo, wir sind die Musicalbühne!",
+          "lead": "Ein erfundener Verein musicalbegeisterter Menschen – hier steht später eure eigene Geschichte.",
+          "main": [
+            {
+              "type": "text",
+              "body": "<p>Rund 25 Sängerinnen und Sänger, eine Liveband und viele Helfer hinter den Kulissen machen einmal im Jahr die Stadthalle zum Musical-Theater. Diesen Text und alle anderen Inhalte könnt ihr im Pflege-Portal unter <code>/admin</code> ändern.</p>",
+              "size": "normal"
+            },
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "value": "2010",
+                  "label": "gegründet"
+                },
+                {
+                  "value": "≈ 25",
+                  "label": "Sängerinnen & Sänger"
+                },
+                {
+                  "value": "60",
+                  "label": "Mitglieder"
+                },
+                {
+                  "value": "{{spendensumme}}",
+                  "label": "Spenden gesammelt"
+                }
+              ]
+            },
+            {
+              "type": "buttons",
+              "items": [
+                {
+                  "label": "Mehr über uns",
+                  "href": "/ueber-uns",
+                  "style": "link",
+                  "icon": ""
+                }
+              ]
+            }
+          ],
+          "aside": [
+            {
+              "type": "image",
+              "image": "@media:g2025_3",
+              "framed": true
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "wir"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Aktuelles",
+          "title": "Neuigkeiten",
+          "actions": [
+            {
+              "label": "Alle Beiträge",
+              "href": "/aktuelles",
+              "style": "link",
+              "icon": ""
+            }
+          ],
+          "main": [
+            {
+              "type": "news",
+              "limit": 3
+            }
+          ],
+          "look": {
+            "style": "alt",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "aktuelles"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Galerie",
+          "title": "Bühnenmomente",
+          "lead": "Ein paar Eindrücke aus den letzten Spielzeiten.",
+          "actions": [
+            {
+              "label": "Zur Galerie",
+              "href": "/galerie",
+              "style": "link",
+              "icon": ""
+            }
+          ],
+          "main": [
+            {
+              "type": "galleryTeaser",
+              "images": [
+                "@media:g2026_1",
+                "@media:g2026_2",
+                "@media:g2025_1",
+                "@media:g2025_2",
+                "@media:g2026_4"
+              ],
+              "href": "/galerie"
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "galerie"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "main": [
+            {
+              "type": "cards",
+              "items": [
+                {
+                  "image": "@media:mitmachen",
+                  "eyebrow": "Mitmachen",
+                  "title": "Auf die Bühne – oder dahinter",
+                  "text": "Du singst gern, nähst Kostüme oder baust Kulissen? Komm zu einer Schnupperprobe – {{probentag}}s um 19:30 Uhr.",
+                  "href": "/mitmachen",
+                  "linkLabel": "So geht’s"
+                },
+                {
+                  "image": "@media:spenden",
+                  "eyebrow": "Wir helfen",
+                  "title": "{{spendensumme}} für den guten Zweck",
+                  "text": "Mit der Aktion „{{spendenaktion}}“ unterstützen wir den Verein {{spendenpartner}}.",
+                  "href": "/wir-helfen",
+                  "linkLabel": "Mehr erfahren"
+                }
+              ]
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "tight",
+            "width": "normal",
+            "align": "center",
+            "anchor": ""
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Hinter den Kulissen",
+          "title": "Folgt uns",
+          "lead": "Probenfotos, Neuigkeiten und als Erste erfahren, wann der Vorverkauf startet.",
+          "main": [
+            {
+              "type": "social",
+              "style": "buttons"
+            }
+          ],
+          "look": {
+            "style": "callout",
+            "spacing": "tight",
+            "width": "normal",
+            "align": "center",
+            "anchor": "folgen"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "termine",
+      "title": "Tickets & Termine {{jahr}}",
+      "description": "{{saison}}: {{motto}}. Konzerte im Juni {{jahr}} in der {{spielort}}.",
+      "shareImage": "@media:plakat",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "image": "@media:g2026_1",
+          "eyebrow": "Tickets & Termine",
+          "title": "{{saison}}",
+          "lead": "{{motto}} – in der {{spielort}}.",
+          "saleStatus": true,
+          "buttons": [
+            {
+              "label": "Zum Ticketshop",
+              "href": "shop",
+              "style": "primary",
+              "icon": "ticket"
+            },
+            {
+              "label": "In den Kalender",
+              "href": "kalender",
+              "style": "secondary",
+              "icon": "calendar-plus"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Termine",
+          "title": "Unsere Konzerte",
+          "lead": "Der Vorverkauf startet am {{vorverkauf}}.",
+          "main": [
+            {
+              "type": "dates",
+              "note": "… in der {{spielort}}."
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "termine"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Das Programm",
+          "title": "Vom Broadway ins West End",
+          "main": [
+            {
+              "type": "program",
+              "showIntro": true
+            }
+          ],
+          "aside": [
+            {
+              "type": "poster",
+              "lightbox": true
+            }
+          ],
+          "look": {
+            "style": "alt",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "programm"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Gut zu wissen",
+          "title": "Infos zum Konzertbesuch",
+          "main": [
+            {
+              "type": "infoBoxes",
+              "size": "normal",
+              "items": [
+                {
+                  "icon": "pin",
+                  "title": "Spielort",
+                  "text": "<p>{{spielort}}<br>{{spielortadresse}}</p>",
+                  "linkLabel": "Route planen",
+                  "linkHref": "karte"
+                },
+                {
+                  "icon": "ticket",
+                  "title": "Tickets",
+                  "text": "<p>Karten für alle Konzerte gibt es online in unserem Ticketshop.</p>",
+                  "linkLabel": "Zum Ticketshop",
+                  "linkHref": "shop"
+                },
+                {
+                  "icon": "calendar-plus",
+                  "title": "Termine merken",
+                  "text": "<p>Alle Konzerte als Kalenderdatei – für Outlook, Apple- und Google-Kalender.</p>",
+                  "linkLabel": "Kalenderdatei (.ics)",
+                  "linkHref": "kalender"
+                },
+                {
+                  "icon": "mail",
+                  "title": "Fragen?",
+                  "text": "<p>Schreib uns einfach über das Kontaktformular.</p>",
+                  "linkLabel": "Nachricht schreiben",
+                  "linkHref": "/kontakt?thema=tickets#nachricht"
+                }
+              ]
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "infos"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "ueber-uns",
+      "title": "Über uns",
+      "description": "Die Musicalbühne Musterstadt – ein erfundener Musicalverein als Demo.",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "image": "@media:finale",
+          "eyebrow": "Über uns",
+          "title": "Hallo, wir sind die Musicalbühne!",
+          "lead": "Ein Verein musicalbegeisterter Menschen aus Musterstadt und Umgebung."
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Seit 2010",
+          "title": "Einmal im Jahr wird die Stadthalle zum Musical-Theater",
+          "lead": "Ensemble, Liveband und viele Helfer – so entsteht unsere Show.",
+          "main": [
+            {
+              "type": "text",
+              "body": "<p>Hier erzählt ihr, wie euer Verein entstanden ist, was ihn ausmacht und was das Publikum erwartet.</p><p>Texte, Bilder und Abschnitte lassen sich im Pflege-Portal per Baukasten zusammenstellen – mit Live-Vorschau.</p>",
+              "size": "normal"
+            }
+          ],
+          "aside": [
+            {
+              "type": "facts",
+              "items": [
+                {
+                  "value": "2010",
+                  "label": "gegründet"
+                },
+                {
+                  "value": "≈ 25",
+                  "label": "Sängerinnen & Sänger"
+                },
+                {
+                  "value": "60",
+                  "label": "Mitglieder"
+                },
+                {
+                  "value": "{{spendensumme}}",
+                  "label": "Spenden gesammelt"
+                }
+              ]
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "verein"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Gesichter",
+          "title": "Unser Ensemble",
+          "lead": "Ein paar Gesichter aus dem Ensemble.",
+          "main": [
+            {
+              "type": "portraits",
+              "images": [
+                "@media:portrait1",
+                "@media:portrait2",
+                "@media:portrait3",
+                "@media:portrait4",
+                "@media:portrait5",
+                "@media:portrait6"
+              ],
+              "placeholders": 2,
+              "credit": "Demo-Platzhalter"
+            }
+          ],
+          "look": {
+            "style": "alt",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "ensemble"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "two-reverse",
+          "eyebrow": "Vor und hinter den Kulissen",
+          "title": "Viele Hände, eine Show",
+          "main": [
+            {
+              "type": "infoBoxes",
+              "size": "small",
+              "items": [
+                {
+                  "icon": "mic",
+                  "title": "Ensemble",
+                  "text": "<p>Sängerinnen und Sänger, die jede Woche gemeinsam proben.</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                },
+                {
+                  "icon": "music",
+                  "title": "Liveband",
+                  "text": "<p>Unsere eigene Band begleitet die Konzerte.</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                },
+                {
+                  "icon": "scissors",
+                  "title": "Kostüme",
+                  "text": "<p>Kostüme nähen gehört bei uns genauso dazu wie das Singen.</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                },
+                {
+                  "icon": "star",
+                  "title": "Kulissen & Helfer",
+                  "text": "<p>Kulissenbau, Technik, Catering und vieles mehr.</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                }
+              ]
+            }
+          ],
+          "aside": [
+            {
+              "type": "image",
+              "image": "@media:g2025_2",
+              "framed": true
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "crew"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Verein",
+          "title": "Unser Vorstand",
+          "main": [
+            {
+              "type": "people",
+              "source": "board",
+              "showContact": true
+            }
+          ],
+          "look": {
+            "style": "alt",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "vorstand"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "Mitmachen",
+          "title": "Lust, Teil der Show zu werden?",
+          "lead": "Wir freuen uns immer über neue Stimmen – und über Helfer für unsere Konzerte.",
+          "main": [
+            {
+              "type": "buttons",
+              "items": [
+                {
+                  "label": "Mitmachen",
+                  "href": "/mitmachen",
+                  "style": "primary",
+                  "icon": ""
+                },
+                {
+                  "label": "Zur Galerie",
+                  "href": "/galerie",
+                  "style": "secondary",
+                  "icon": ""
+                }
+              ]
+            }
+          ],
+          "look": {
+            "style": "callout",
+            "spacing": "tight",
+            "width": "normal",
+            "align": "center",
+            "anchor": "mitmachen"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "galerie",
+      "title": "Galerie",
+      "description": "Fotos aus unseren Konzerten (Demo-Platzhalter).",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "image": "@media:g2026_3",
+          "eyebrow": "Galerie",
+          "title": "Bühnenmomente",
+          "lead": "Fotoalben pro Spielzeit – im Pflege-Portal unter „Galerie“ verwaltet."
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "main": [
+            {
+              "type": "gallery"
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": ""
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mitmachen",
+      "title": "Mitmachen",
+      "description": "Mitsingen, mitbauen, mitnähen oder fördern: So wirst du Mitglied der Musicalbühne Musterstadt.",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "image": "@media:mitmachen",
+          "eyebrow": "Mitmachen",
+          "title": "Werde Teil der Musicalbühne",
+          "lead": "Auf der Bühne, hinter den Kulissen oder als Fördermitglied.",
+          "buttons": [
+            {
+              "label": "Aktiv mitmachen",
+              "href": "#aktiv",
+              "style": "primary",
+              "icon": ""
+            },
+            {
+              "label": "Fördermitglied werden",
+              "href": "#foerdern",
+              "style": "secondary",
+              "icon": ""
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Aktiv mitmachen",
+          "title": "Du singst gern?",
+          "main": [
+            {
+              "type": "checklist",
+              "items": [
+                {
+                  "text": "Du hast Spaß an Musicals und am Singen im Chor."
+                },
+                {
+                  "text": "Du hast {{probentag}}abends Zeit."
+                },
+                {
+                  "text": "Oder du möchtest bei Kulissen, Kostümen oder Technik helfen."
+                }
+              ]
+            },
+            {
+              "type": "buttons",
+              "items": [
+                {
+                  "label": "Schreib uns",
+                  "href": "/kontakt?thema=aktiv#nachricht",
+                  "style": "primary",
+                  "icon": "mail"
+                }
+              ]
+            }
+          ],
+          "aside": [
+            {
+              "type": "image",
+              "image": "@media:probe",
+              "framed": true
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "aktiv"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "eyebrow": "So läuft’s",
+          "title": "Vom Schnuppern auf die Bühne",
+          "main": [
+            {
+              "type": "steps",
+              "items": [
+                {
+                  "title": "Schnupperproben",
+                  "text": "Komm zu ein paar Proben und schau, ob es dir bei uns gefällt."
+                },
+                {
+                  "title": "Kennenlernen",
+                  "text": "Ein kurzes Vorsingen – ganz ohne Stress."
+                },
+                {
+                  "title": "Willkommen im Ensemble",
+                  "text": "Wir freuen uns auf dich!"
+                }
+              ]
+            },
+            {
+              "type": "infoBoxes",
+              "size": "normal",
+              "items": [
+                {
+                  "icon": "clock",
+                  "title": "Probenzeit",
+                  "text": "<p>Jeden {{probentag}}, {{probenzeit}}</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                },
+                {
+                  "icon": "pin",
+                  "title": "Probenort",
+                  "text": "<p>{{probenort}}<br>{{probenadresse}}</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                },
+                {
+                  "icon": "file",
+                  "title": "Satzung",
+                  "text": "<p>Zweck, Mitgliedschaft und Organisation des Vereins (Muster).</p>",
+                  "linkLabel": "Satzung (PDF)",
+                  "linkHref": "media:@media:satzung"
+                }
+              ]
+            }
+          ],
+          "look": {
+            "style": "alt",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "ablauf"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Fördermitglied werden",
+          "title": "Unterstütze unseren Verein",
+          "lead": "Mit einem Jahresbeitrag hilfst du uns bei Kostümen, Technik und Saalmiete.",
+          "main": [
+            {
+              "type": "buttons",
+              "items": [
+                {
+                  "label": "Beitrittserklärung (PDF)",
+                  "href": "media:@media:beitritt",
+                  "style": "primary",
+                  "icon": "download"
+                }
+              ]
+            }
+          ],
+          "aside": [
+            {
+              "type": "checklist",
+              "title": "Deine Vorteile",
+              "boxed": true,
+              "items": [
+                {
+                  "text": "Du erfährst als Erste/r vom Vorverkaufsstart."
+                },
+                {
+                  "text": "Du bist zu Vereinsfeiern eingeladen."
+                },
+                {
+                  "text": "Du darfst einen Blick hinter die Kulissen werfen."
+                }
+              ]
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "foerdern"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "wir-helfen",
+      "title": "Wir helfen",
+      "description": "Mit der Aktion „{{spendenaktion}}“ unterstützen wir {{spendenpartner}}.",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "image": "@media:spenden",
+          "eyebrow": "Wir helfen",
+          "title": "Auch deine Hilfe zählt!",
+          "lead": "Unsere Aktion „{{spendenaktion}}“"
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Spendenaktion",
+          "title": "Für {{spendenpartner}}",
+          "main": [
+            {
+              "type": "text",
+              "body": "<p>Bei jedem Konzert sammeln wir Spenden für einen guten Zweck. Hier beschreibt ihr eure eigene Aktion.</p>",
+              "size": "normal"
+            }
+          ],
+          "aside": [
+            {
+              "type": "bigNumber",
+              "value": "{{spendensumme}}",
+              "text": "<p>haben wir mit Hilfe unseres Publikums bereits gesammelt. <strong>Danke!</strong></p>"
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "aktion"
+          }
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Spenden",
+          "title": "Spendenkonto",
+          "lead": "Beispiel-Bankverbindung – bitte nicht überweisen.",
+          "main": [
+            {
+              "type": "text",
+              "body": "<p>Die Bankverbindung pflegt ihr im Pflege-Portal unter „Vereinsdaten“.</p>",
+              "size": "small"
+            }
+          ],
+          "aside": [
+            {
+              "type": "bank",
+              "source": "charity",
+              "thanks": "Vielen Dank für deine Unterstützung!"
+            }
+          ],
+          "look": {
+            "style": "alt",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "center",
+            "anchor": "spendenkonto"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kontakt",
+      "title": "Kontakt",
+      "system": "contact",
+      "description": "So erreichst du die Musicalbühne Musterstadt e.V.",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "image": "@media:finale",
+          "eyebrow": "Kontakt",
+          "title": "Schreib uns!",
+          "lead": "Fragen zu Konzerten, Tickets oder zum Mitmachen? Wir freuen uns auf deine Nachricht."
+        },
+        {
+          "type": "section",
+          "layout": "two",
+          "eyebrow": "Kontaktformular",
+          "title": "Deine Nachricht an uns",
+          "lead": "Wähle ein Thema – deine Nachricht landet direkt bei der richtigen Ansprechperson.",
+          "main": [
+            {
+              "type": "contactForm"
+            }
+          ],
+          "aside": [
+            {
+              "type": "infoBoxes",
+              "size": "small",
+              "items": [
+                {
+                  "icon": "pin",
+                  "title": "Anschrift",
+                  "text": "<p>{{anschrift}}</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                },
+                {
+                  "icon": "mail",
+                  "title": "Lieber per E-Mail?",
+                  "text": "<p>{{email}}</p>",
+                  "linkLabel": "",
+                  "linkHref": ""
+                },
+                {
+                  "icon": "ticket",
+                  "title": "Tickets",
+                  "text": "<p>Fragen zu einer Bestellung? Bitte gib deine Bestellnummer an.</p>",
+                  "linkLabel": "Zum Ticketshop",
+                  "linkHref": "shop"
+                }
+              ]
+            },
+            {
+              "type": "social",
+              "style": "links"
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "normal",
+            "width": "normal",
+            "align": "top",
+            "anchor": "nachricht"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "aktuelles",
+      "title": "Aktuelles",
+      "system": "news",
+      "description": "Neuigkeiten der Musicalbühne Musterstadt.",
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "eyebrow": "Aktuelles",
+          "title": "Neuigkeiten",
+          "lead": "Vorverkauf, Termine und alles rund um unseren Verein."
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "main": [
+            {
+              "type": "news",
+              "limit": 0
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "tight",
+            "width": "normal",
+            "align": "center",
+            "anchor": ""
+          }
+        }
+      ]
+    },
+    {
+      "slug": "impressum",
+      "title": "Impressum",
+      "system": "impressum",
+      "description": "Impressum des {{verein}}.",
+      "noindex": true,
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "eyebrow": "Rechtliches",
+          "title": "Impressum"
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "main": [
+            {
+              "type": "text",
+              "body": "<p><strong>Muster:</strong> Diese Seite gehört zur Demo. Vor der Veröffentlichung einer echten Website das Impressum vollständig ausfüllen und prüfen lassen.</p>\n<h2>Angaben gemäß § 5 DDG</h2>\n<p>{{anschrift}}</p>\n<h3>Vertreten durch den vertretungsberechtigten Vorstand</h3>\n<p>{{vorstand}}</p>\n<h3>Kontakt</h3>\n<p>E-Mail: {{email}}</p>\n<h3>Registereintrag</h3>\n<p>Eintragung im Vereinsregister<br>Registergericht: {{registergericht}}<br>Registernummer: {{registernummer}}</p>\n<h3>Bildnachweise</h3>\n<p>Alle Bilder dieser Demo sind erzeugte Platzhalter.</p>",
+              "size": "normal"
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "tight",
+            "width": "narrow",
+            "align": "center",
+            "anchor": ""
+          }
+        }
+      ]
+    },
+    {
+      "slug": "datenschutz",
+      "title": "Datenschutz",
+      "system": "datenschutz",
+      "description": "Datenschutzerklärung des {{verein}}.",
+      "noindex": true,
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "eyebrow": "Rechtliches",
+          "title": "Datenschutzerklärung"
+        },
+        {
+          "type": "section",
+          "layout": "one",
+          "main": [
+            {
+              "type": "text",
+              "body": "<p><strong>Muster:</strong> Diese Datenschutzerklärung beschreibt, was die Software selbst tut. Sie muss vor der Veröffentlichung an euren Verein und euer Hosting angepasst und rechtlich geprüft werden.</p>\n<h2>Das Wichtigste in Kürze</h2>\n<ul>\n<li>Diese Website setzt für Besucher <strong>keine Cookies</strong> und verwendet <strong>keine Analyse- oder Tracking-Dienste</strong>.</li>\n<li>Schriften, Bilder und Skripte werden ausschließlich vom eigenen Server geladen. YouTube-Videos laden erst, wenn du sie startest (siehe „YouTube-Videos“ unten).</li>\n<li>Nachrichten über das Kontaktformular werden per E-Mail weitergeleitet und nicht auf der Website gespeichert.</li>\n<li>Links zu sozialen Netzwerken oder Karten sind einfache Links.</li>\n</ul>\n<h2>1. Verantwortlicher</h2>\n<p>{{anschrift}}<br>E-Mail: {{email}}</p>\n<p>Vertreten durch den Vorstand: {{vorstand}}.</p>\n<h2>2. Server-Logfiles</h2>\n<p>Beim Aufruf der Website verarbeitet der Server technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Logfiles werden nach spätestens {{logdauer}} Tagen gelöscht.</p>\n<h2>3. Hosting</h2>\n<p>Die Website wird bei folgendem Anbieter betrieben: {{hosting}}.</p>\n<h2>4. Design-Einstellung</h2>\n<p>Wer zwischen hellem und dunklem Design wechselt, dessen Wahl wird nur lokal im Browser gespeichert („Local Storage“, Eintrag <code>color-scheme</code>) und nicht übertragen (§ 25 Abs. 2 Nr. 2 TDDDG).</p>\n<h2>5. Kontaktformular</h2>\n<p>Angaben aus dem Kontaktformular (Name, E-Mail-Adresse, Thema, Nachricht) werden per E-Mail an die zuständige Person weitergeleitet, um die Anfrage zu beantworten. Zum Schutz vor Missbrauch werden IP-Adresse (höchstens eine Stunde) und E-Mail-Adresse (höchstens 24 Stunden) im Arbeitsspeicher gehalten, aber nicht gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO.</p>\n<h2>6. Pflege-Portal</h2>\n<p>Nur beim Anmelden im Pflege-Portal wird ein technisch notwendiges Sitzungs-Cookie gesetzt (§ 25 Abs. 2 Nr. 2 TDDDG).</p>\n<h2>7. Deine Rechte</h2>\n<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO). Wende dich dazu an {{email}}.</p>",
+              "size": "normal"
+            }
+          ],
+          "look": {
+            "style": "plain",
+            "spacing": "tight",
+            "width": "narrow",
+            "align": "center",
+            "anchor": ""
+          }
+        },
+        {
+          "type": "section",
+          "title": "YouTube-Videos",
+          "layout": "one",
+          "look": {
+            "style": "plain",
+            "spacing": "tight",
+            "width": "narrow",
+            "align": "center",
+            "anchor": "youtube"
+          },
+          "main": [
+            {
+              "type": "text",
+              "body": "<p>Auf einigen Seiten können Videos von YouTube eingebunden sein (Anbieter: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Beim Aufruf der Seite siehst du nur ein Vorschaubild vom eigenen Server – an YouTube werden dabei keine Daten übertragen.</p>\n<p>Erst wenn du auf „Video abspielen“ klickst, lädt dein Browser das Video über youtube-nocookie.com („erweiterter Datenschutzmodus“). Dabei werden u. a. deine IP-Adresse und die aufgerufene Seite an Google übertragen; YouTube kann Cookies oder ähnliche Techniken einsetzen, eine Übermittlung in die USA ist möglich. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Details: <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Datenschutzerklärung von Google</a>.</p>\n<p>Wählst du „YouTube-Videos immer erlauben“, wird das nur lokal in deinem Browser gespeichert (Local Storage, Eintrag <code>consent-youtube</code>). Du kannst die Erlaubnis hier jederzeit widerrufen:</p>",
+              "size": "normal"
+            },
+            {
+              "type": "privacySettings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "404",
+      "title": "Seite nicht gefunden",
+      "system": "notfound",
+      "noindex": true,
+      "blocks": [
+        {
+          "type": "hero",
+          "variant": "page",
+          "eyebrow": "Fehler 404",
+          "title": "Hier ist der Vorhang leider zu",
+          "lead": "Die gesuchte Seite gibt es nicht (mehr). Vielleicht hilft dir einer dieser Links weiter:",
+          "buttons": [
+            {
+              "label": "Zur Startseite",
+              "href": "/",
+              "style": "primary",
+              "icon": "arrow-right"
+            },
+            {
+              "label": "Tickets & Termine",
+              "href": "/termine",
+              "style": "secondary",
+              "icon": ""
+            },
+            {
+              "label": "Ticketshop",
+              "href": "shop",
+              "style": "secondary",
+              "icon": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "imageAlt": "",
+      "published": true,
+      "slug": "willkommen",
+      "title": "Willkommen auf der Demo-Seite",
+      "date": "2026-12-01",
+      "image": "@media:hero",
+      "teaser": "Alles auf dieser Seite ist ein Beispiel: Verein, Texte, Termine und Bilder. So probiert ihr das Pflege-Portal aus.",
+      "body": "<p>Diese Website zeigt, wie eine Vereinsseite mit diesem Projekt aussehen kann. Der Verein „Musicalbühne Musterstadt e.V.“ ist erfunden, alle Bilder sind erzeugte Platzhalter.</p>\n<h2>So geht’s weiter</h2>\n<ol><li>Pflege-Portal unter <code>/admin</code> öffnen und mit dem Einrichtungscode aus dem Server-Log den ersten Zugang anlegen.</li><li>Unter „Vereinsdaten“, „Design“ und „Menü &amp; Fußzeile“ den eigenen Verein eintragen.</li><li>Seiten, Beiträge, Termine und Galerie anpassen – oder eigene Startinhalte über <code>SEED_DIR</code> einspielen.</li></ol>\n<p>Viel Spaß beim Ausprobieren!</p>",
+      "ctaLabel": "",
+      "ctaHref": ""
+    },
+    {
+      "imageAlt": "",
+      "published": true,
+      "slug": "vorverkauf-2027",
+      "title": "Vorverkauf für die Musicalnacht 2027",
+      "date": "2026-11-20",
+      "image": "@media:plakat",
+      "teaser": "Am {{vorverkauf}} startet der Vorverkauf für unsere drei Konzerte im Juni 2027.",
+      "body": "<p>Liebe Musical-Freunde,</p><p>am {{vorverkauf}} startet der Vorverkauf für die {{saison}}. Alle Termine findet ihr unter <a href=\"/termine\">Tickets &amp; Termine</a>.</p><p>Wir freuen uns auf euch!</p>",
+      "ctaLabel": "Zum Ticketshop",
+      "ctaHref": "shop"
+    },
+    {
+      "imageAlt": "",
+      "published": true,
+      "slug": "neue-stimmen-gesucht",
+      "title": "Neue Stimmen gesucht",
+      "date": "2026-09-01",
+      "image": "@media:mitmachen",
+      "teaser": "Für die neue Spielzeit suchen wir Verstärkung im Ensemble – besonders Tenöre und Bässe.",
+      "body": "<p>Du singst gern und hast {{probentag}}abends Zeit? Dann komm zu einer Schnupperprobe!</p><ul><li>Proben: jeden {{probentag}}, {{probenzeit}}</li><li>Ort: {{probenort}}</li></ul>",
+      "ctaLabel": "So kannst du mitmachen",
+      "ctaHref": "/mitmachen"
+    },
+    {
+      "imageAlt": "",
+      "published": true,
+      "slug": "danke-2026",
+      "title": "Danke für eine tolle Spielzeit!",
+      "date": "2026-06-28",
+      "image": "@media:g2026_2",
+      "teaser": "Drei ausverkaufte Abende, viel Applaus und Spenden für den guten Zweck – danke!",
+      "body": "<p>Was für eine Spielzeit! Danke an unser Publikum, alle Helfer und unsere Liveband.</p><p>Die ersten Fotos findet ihr <a href=\"/galerie\">in der Galerie</a>.</p>",
+      "ctaLabel": "Zur Galerie",
+      "ctaHref": "/galerie"
+    },
+    {
+      "imageAlt": "",
+      "published": true,
+      "slug": "probenwochenende-2026",
+      "title": "Probenwochenende",
+      "date": "2026-04-20",
+      "image": "@media:probe",
+      "teaser": "Ein Wochenende voller Musik: Choreos, Soli und der erste komplette Durchlauf.",
+      "body": "<p>Am Wochenende haben wir zum ersten Mal das ganze Programm mit Band geprobt, Kostüme anprobiert und viel gelacht.</p><p>Noch acht Wochen bis zur Premiere!</p>",
+      "ctaLabel": "",
+      "ctaHref": ""
+    }
+  ]
+}

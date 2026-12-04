@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.data
+.env
+.env.*
+!.env.example
+.git
+*.log
+README.md
+docs
+private

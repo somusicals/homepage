@@ -1,0 +1,18 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { getRelease, getReleasePage, standOptions } from '../../../server/releases';
+import { adminSeoInfo } from '../../../server/render';
+import { getDoc, getPageById } from '../../../server/store';
+
+const page = getPageById(Number(Astro.params.id));
+if (!page) return Astro.redirect('/admin/seiten');
+
+// ?stand=<id>: die Fassung der Seite in einem geplanten Stand bearbeiten
+const standId = Number(Astro.url.searchParams.get('stand'));
+const release = standId ? getRelease(standId) : undefined;
+const standPage = release ? getReleasePage(release.id, page.id) : undefined;
+if (standId && (!release || !standPage || release.status === 'published')) return Astro.redirect('/admin/staende');
+const stand = standPage && release ? { id: release.id, name: release.name, rev: standPage.rev, blocks: standPage.blocks, editable: true } : undefined;
+---
+
+<AdminLayout title={stand ? `${page.title} – Stand „${stand.name}“` : `${page.title} bearbeiten`} app="page-editor" data={{ page, seo: adminSeoInfo(), stand, elements: getDoc('elements'), stands: standOptions({ pageId: page.id }) }} full />

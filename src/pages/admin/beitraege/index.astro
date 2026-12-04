@@ -1,0 +1,8 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { listNews } from '../../../server/store';
+
+const news = listNews(true).map((n) => ({ id: n.id, slug: n.slug, title: n.title, date: n.date, image: n.image, published: n.published, publishAt: n.publishAt, updatedAt: n.updatedAt }));
+---
+
+<AdminLayout title="Aktuelles" app="news" data={{ news }} />

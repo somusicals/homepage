@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import LinkTo from './LinkTo.astro';
+import { renderContext } from '../server/render';
+
+const ctx = renderContext(Astro.locals);
+const { nav, site, theme } = ctx;
+const year = new Date().getFullYear();
+const columns = nav.footerColumns.map((col) => ({
+  ...col,
+  links: (col.useMainNav ? nav.main : col.links).filter((l) => ctx.link(l.href)),
+}));
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Img id={theme.logo} alt={`Logo von ${site.club.name}`} sizes="5rem" fallbackWidth={480} />
+        <p><strong>{site.club.legalName}</strong></p>
+        {
+          nav.footerAddress && (site.address.street || site.address.city) && (
+            <address>
+              {site.address.street}
+              <br />
+              {site.address.zip} {site.address.city}
+            </address>
+          )
+        }
+        {
+          nav.footerSocial && site.social.length > 0 && (
+            <div class="socials">
+              {site.social.map((s) => (
+                <a class="icon-btn" href={s.url} rel="noopener" target="_blank">
+                  <Icon name={s.icon} />
+                  <span class="sr-only">{s.label} (öffnet in neuem Tab)</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+
+      {
+        columns.map((col) => (
+          <div>
+            {col.title && <h2>{col.title}</h2>}
+            {col.links.length > 0 && (
+              <ul>
+                {col.links.map((l) => (
+                  <li>
+                    <LinkTo href={l.href}>{ctx.t(l.label)}</LinkTo>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {col.subTitle && <h2 class="footer-sub">{col.subTitle}</h2>}
+            {col.subText && <p class="muted footer-text">{ctx.t(col.subText)}</p>}
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.club.legalName}</p>
+      {
+        nav.legal.length > 0 && (
+          <ul class="cluster footer-legal">
+            {nav.legal.map((l) => (
+              <li>
+                <LinkTo href={l.href}>{ctx.t(l.label)}</LinkTo>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</footer>

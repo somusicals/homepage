@@ -1,0 +1,68 @@
+---
+import Icon from '../Icon.astro';
+import { renderContext } from '../../server/render';
+import type { Element } from '../../lib/blocks';
+import { str } from '../../lib/fields';
+
+interface Props {
+  el: Element;
+}
+
+const { el } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const c = ctx.site.charity;
+const charity = el.source !== 'custom';
+const account = charity
+  ? { holder: c.holder ? `„${c.holder}“` : '', bank: c.bank, bic: c.bic, iban: c.iban }
+  : { holder: str(el.holder), bank: str(el.bankName), bic: str(el.bic), iban: str(el.iban) };
+const reference = str(el.reference);
+const thanks = str(el.thanks);
+---
+
+{
+  account.iban && (
+    <div class="bank reveal">
+      <dl>
+        {account.holder && (
+          <div>
+            <dt>Kontoinhaber</dt>
+            <dd>{account.holder}</dd>
+          </div>
+        )}
+        {account.bank && (
+          <div>
+            <dt>Bank</dt>
+            <dd>{account.bank}</dd>
+          </div>
+        )}
+        <div>
+          <dt>IBAN</dt>
+          <dd class="iban">
+            <span>{account.iban}</span>
+            <button class="btn btn--small" type="button" data-copy={account.iban} hidden>
+              <Icon name="copy" />
+              <span data-copy-label>IBAN kopieren</span>
+            </button>
+          </dd>
+        </div>
+        {account.bic && (
+          <div>
+            <dt>BIC</dt>
+            <dd>{account.bic}</dd>
+          </div>
+        )}
+        {reference && (
+          <div>
+            <dt>Verwendungszweck</dt>
+            <dd>{reference}</dd>
+          </div>
+        )}
+      </dl>
+      {thanks && (
+        <p class="muted thanks">
+          <Icon name="heart" /> {thanks}
+        </p>
+      )}
+    </div>
+  )
+}

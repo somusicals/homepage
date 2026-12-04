@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { renderContext } from '../server/render';
+
+const ctx = renderContext(Astro.locals);
+const { nav, theme, site } = ctx;
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const isCurrent = (href: string) => href.startsWith('/') && (path === href || (href !== '/' && path.startsWith(`${href}/`)));
+const items = nav.main.map((i) => ({ label: ctx.t(i.label), link: ctx.link(i.href), href: i.href })).filter((i) => i.link);
+const cta = nav.cta.show ? ctx.link(nav.cta.href) : null;
+const title = theme.headerTitle || site.club.name;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${site.club.name} – zur Startseite`}>
+      <Img id={theme.logo} alt={null} sizes="3rem" loading="eager" fallbackWidth={480} />
+      {
+        theme.showHeaderTitle && (
+          <span class="brand__name" aria-hidden="true">
+            {title}
+            {theme.headerSubtitle && <small>{theme.headerSubtitle}</small>}
+          </span>
+        )
+      }
+    </a>
+
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <Icon name="menu" />
+        <span>Menü</span>
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {
+          items.map((item) => (
+            <li>
+              <a
+                href={item.link!.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                target={item.link!.external ? '_blank' : undefined}
+                rel={item.link!.external ? 'noopener' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          cta && (nav.cta.menuLabel || nav.cta.label) && (
+            <li class="menu-cta">
+              <a href={cta.href}>{nav.cta.menuLabel || nav.cta.label}</a>
+            </li>
+          )
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      {
+        theme.allowToggle && (
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle hidden>
+            <span class="to-light">
+              <Icon name="sun" />
+              <span class="sr-only">Helles Design aktivieren</span>
+            </span>
+            <span class="to-dark">
+              <Icon name="moon" />
+              <span class="sr-only">Dunkles Design aktivieren</span>
+            </span>
+          </button>
+        )
+      }
+      {
+        cta && nav.cta.label && (
+          <a class="btn btn--primary btn--small header-cta" href={cta.href}>
+            {nav.cta.href === 'shop' && <Icon name="ticket" />}
+            {ctx.t(nav.cta.label)}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</header>

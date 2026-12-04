@@ -1,0 +1,187 @@
+---
+/** Übersicht: Schnellzugriffe, offene Punkte der Einrichtung, Entwürfe und letzte Änderungen */
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { iconPaths, type IconName } from '../../lib/icons';
+import { userCount } from '../../server/auth';
+import { contactAvailable } from '../../server/contact';
+import { all } from '../../server/db';
+import { smtpConfigured } from '../../server/mail';
+import { getDoc, getPageBySlug, isNewsLive, listNews, listPages, mediaMap } from '../../server/store';
+
+const user = Astro.locals.user!;
+const isAdmin = user.role === 'admin';
+const welcome = Astro.url.searchParams.get('willkommen') === '1';
+const site = getDoc('site');
+const season = getDoc('season');
+const home = getPageBySlug('');
+const drafts = listPages().filter((p) => p.draft !== null || p.status === 'hidden');
+const news = listNews(true).slice(0, 3);
+const missingAlt = [...mediaMap().values()].filter((m) => m.kind === 'image' && !m.alt).length;
+const upcoming = season.shows.filter((s) => s.start && Date.parse(s.start) > Date.now()).length;
+
+const checks = [
+  { done: smtpConfigured(), label: 'E-Mail-Versand einrichten', text: 'Nötig für Kontaktformular und „Passwort vergessen“.', href: '/admin/einstellungen/smtp' },
+  { done: contactAvailable(), label: 'Kontaktformular aktivieren', text: 'Themen und Empfänger prüfen.', href: '/admin/einstellungen/contact' },
+  { done: Boolean(site.privacy.hostingProvider.trim()), label: 'Hosting-Anbieter eintragen', text: 'Wird in der Datenschutzerklärung genannt.', href: '/admin/einstellungen/site' },
+  { done: userCount() > 1, label: 'Weitere Person einladen', text: 'Damit die Pflege nicht an einer Person hängt.', href: '/admin/benutzer' },
+];
+// Eingebundene YouTube-Videos brauchen einen Abschnitt in der Datenschutzerklärung (mit Widerruf)
+const pageJson = listPages().map((p) => JSON.stringify([p.blocks, p.draft]));
+const usesVideos = listNews(true).some((n) => n.video.url) || pageJson.some((j) => j.includes('"type":"video"'));
+if (usesVideos) {
+  const privacy = getPageBySlug('datenschutz');
+  checks.push({
+    done: pageJson.some((j) => j.includes('"type":"privacySettings"')),
+    label: 'Datenschutzerklärung um YouTube ergänzen',
+    text: 'Es sind Videos eingebunden: Abschnitt zu YouTube und das Element „Datenschutz-Einstellungen“ (Widerruf) auf die Datenschutz-Seite setzen.',
+    href: privacy ? `/admin/seiten/${privacy.id}` : '/admin/seiten',
+  });
+}
+const openChecks = checks.filter((c) => !c.done);
+
+type Quick = { href: string; icon: IconName; title: string; text: string; admin?: boolean };
+const quick: Quick[] = [
+  { href: home ? `/admin/seiten/${home.id}` : '/admin/seiten', icon: 'home', title: 'Startseite bearbeiten', text: 'Titelbild, Texte und Abschnitte' },
+  { href: '/admin/beitraege/neu', icon: 'newspaper', title: 'Neuer Beitrag', text: 'Neuigkeit unter „Aktuelles“' },
+  { href: '/admin/einstellungen/season', icon: 'calendar', title: 'Termine & Spielzeit', text: `${upcoming} kommende ${upcoming === 1 ? 'Termin' : 'Termine'}` },
+  { href: '/admin/mediathek', icon: 'image', title: 'Fotos hochladen', text: missingAlt ? `${missingAlt} Bilder ohne Beschreibung` : 'Bilder und PDFs verwalten' },
+  { href: '/admin/einstellungen/gallery', icon: 'camera', title: 'Galerie', text: 'Fotoalben pflegen' },
+  { href: '/admin/design', icon: 'palette', title: 'Design', text: 'Farben, Schriften, Logo', admin: true },
+];
+
+const actionLabels: Record<string, string> = {
+  'page.publish': 'hat eine Seite veröffentlicht',
+  'page.create': 'hat eine Seite angelegt',
+  'page.delete': 'hat eine Seite gelöscht',
+  'page.meta': 'hat Eigenschaften einer Seite geändert',
+  'page.discard': 'hat Änderungen verworfen',
+  'news.create': 'hat einen Beitrag angelegt',
+  'news.save': 'hat einen Beitrag gespeichert',
+  'news.delete': 'hat einen Beitrag gelöscht',
+  'media.upload': 'hat eine Datei hochgeladen',
+  'media.replace': 'hat eine Datei ersetzt',
+  'media.meta': 'hat eine Datei bearbeitet',
+  'media.delete': 'hat eine Datei gelöscht',
+  'doc.save': 'hat Einstellungen gespeichert',
+  'user.create': 'hat eine Person eingeladen',
+  'user.update': 'hat einen Zugang geändert',
+  'user.delete': 'hat einen Zugang gelöscht',
+};
+const docTitles: Record<string, string> = { site: 'Vereinsdaten', season: 'Termine & Spielzeit', navigation: 'Menü & Fußzeile', theme: 'Design', contact: 'Kontaktformular', smtp: 'E-Mail-Versand', gallery: 'Galerie', redirects: 'Weiterleitungen' };
+const activity = all<{ at: string; action: string; target: string; name: string | null }>(
+  `SELECT a.at, a.action, a.target, u.name FROM audit a LEFT JOIN users u ON u.id = a.user_id
+   WHERE a.action IN (${Object.keys(actionLabels).map(() => '?').join(',')}) ORDER BY a.id DESC LIMIT 8`,
+  ...Object.keys(actionLabels),
+);
+const dtf = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const describe = (a: (typeof activity)[number]) => {
+  if (a.action === 'doc.save') return `hat „${docTitles[a.target] ?? a.target}“ gespeichert`;
+  if (a.action.startsWith('page.') && a.target) return `${actionLabels[a.action]} (${a.target.startsWith('/') ? a.target : `/${a.target}`})`;
+  return actionLabels[a.action];
+};
+const icon = (name: IconName) => iconPaths[name];
+---
+
+<AdminLayout title="Übersicht">
+  <header class="page-head">
+    <div>
+      <h1>Hallo {user.name.split(' ')[0]}!</h1>
+      <p class="page-intro">
+        {welcome ? 'Dein Zugang ist eingerichtet. Die Website zeigt bereits alle Inhalte der bisherigen Seite – du kannst sie jetzt Schritt für Schritt anpassen.' : 'Was möchtest du heute ändern?'}
+      </p>
+    </div>
+  </header>
+
+  <ul class="quick-grid">
+    {
+      quick
+        .filter((q) => !q.admin || isAdmin)
+        .map((q) => (
+          <li>
+            <a class="quick" href={q.href}>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icon(q.icon)} />
+              <span>
+                <strong>{q.title}</strong>
+                <span class="item-sub">{q.text}</span>
+              </span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+
+  <div class="dash-grid">
+    {
+      isAdmin && openChecks.length > 0 && (
+        <section class="card">
+          <h2>Noch zu erledigen</h2>
+          <ul class="check-list">
+            {openChecks.map((c) => (
+              <li>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icon('alert')} />
+                <span>
+                  <a href={c.href}>{c.label}</a>
+                  <span class="item-sub">{c.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="card">
+      <h2>Entwürfe & versteckte Seiten</h2>
+      {
+        drafts.length === 0 ? (
+          <p class="muted">Alles ist veröffentlicht.</p>
+        ) : (
+          <ul class="link-list">
+            {drafts.map((p) => (
+              <li>
+                <a href={`/admin/seiten/${p.id}`}>{p.title}</a>
+                {p.status === 'hidden' ? <span class="chip chip--muted">Versteckt</span> : <span class="chip chip--warn">Unveröffentlichte Änderungen</span>}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+
+    <section class="card">
+      <h2>Neueste Beiträge</h2>
+      <ul class="link-list">
+        {
+          news.map((n) => (
+            <li>
+              <a href={`/admin/beitraege/${n.id}`}>{n.title}</a>
+              {!n.published && <span class="chip chip--muted">Entwurf</span>}
+              {n.published && !isNewsLive(n) && <span class="chip chip--stand">Geplant</span>}
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href="/admin/beitraege/neu">+ Neuer Beitrag</a></p>
+    </section>
+
+    <section class="card card--wide">
+      <h2>Letzte Änderungen</h2>
+      {
+        activity.length === 0 ? (
+          <p class="muted">Noch keine Änderungen.</p>
+        ) : (
+          <ul class="activity">
+            {activity.map((a) => (
+              <li>
+                <time datetime={a.at}>{dtf.format(new Date(a.at))}</time>
+                <span>
+                  <strong>{a.name ?? 'System'}</strong> {describe(a)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+  </div>
+</AdminLayout>

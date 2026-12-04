@@ -1,0 +1,52 @@
+---
+import AuthLayout from '../../layouts/AuthLayout.astro';
+import { AuthError, login, userCount } from '../../server/auth';
+import { clientIp, readForm } from '../../server/request';
+import { safeNext, setSessionCookie } from '../../server/session';
+
+if (userCount() === 0) return Astro.redirect('/admin/einrichtung');
+
+const next = safeNext(Astro.url.searchParams.get('weiter'));
+if (Astro.locals.user && Astro.request.method !== 'POST') return Astro.redirect(next);
+
+let error = '';
+let email = '';
+if (Astro.request.method === 'POST') {
+  const form = await readForm(Astro.request, 16 * 1024);
+  email = String(form.get('email') ?? '').slice(0, 200);
+  try {
+    const { token } = await login(email, String(form.get('password') ?? ''), clientIp(Astro.request, Astro.clientAddress), Astro.request.headers.get('user-agent') ?? '');
+    setSessionCookie(Astro.cookies, token);
+    return Astro.redirect(next, 303);
+  } catch (err) {
+    if (!(err instanceof AuthError)) throw err;
+    error = err.message;
+    Astro.response.status = 400;
+    Astro.response.statusText = 'Bad Request';
+  }
+}
+
+const notice =
+  Astro.url.searchParams.get('abgemeldet') === '1'
+    ? 'Du wurdest abgemeldet.'
+    : Astro.url.searchParams.get('passwort') === '1'
+      ? 'Dein Passwort wurde gespeichert. Du kannst dich jetzt anmelden.'
+      : '';
+---
+
+<AuthLayout title="Anmelden">
+  {notice && <p class="auth-note" role="status">{notice}</p>}
+  {error && <p class="auth-error" role="alert">{error}</p>}
+  <form method="post" class="auth-form">
+    <div class="field">
+      <label class="field-label" for="email">E-Mail-Adresse</label>
+      <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required value={email} autofocus={!email} />
+    </div>
+    <div class="field">
+      <label class="field-label" for="password">Passwort</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus={Boolean(email)} />
+    </div>
+    <button class="btn btn--primary btn--block" type="submit">Anmelden</button>
+  </form>
+  <p class="auth-links"><a href="/admin/passwort-vergessen">Passwort vergessen?</a></p>
+</AuthLayout>

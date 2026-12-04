@@ -1,0 +1,6 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { mediaList } from '../../server/adminapi';
+---
+
+<AdminLayout title="Mediathek" app="media" data={{ media: mediaList() }} />

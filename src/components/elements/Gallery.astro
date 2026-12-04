@@ -1,0 +1,81 @@
+---
+/** Alle Fotoalben mit Sprungleiste und Großansicht */
+import Icon from '../Icon.astro';
+import Img from '../Img.astro';
+import { renderContext } from '../../server/render';
+import { pickVariant, variantUrl } from '../../server/media';
+import { slugify } from '../../server/validate';
+
+interface Props {
+  /** „featured“: erstes Foto jedes Albums groß, „grid“: alle gleich groß */
+  layout?: string;
+}
+
+const { layout = 'featured' } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const albums = ctx.gallery.albums
+  .filter((a) => a.title)
+  .map((a, i) => ({
+    ...a,
+    anchor: `album-${slugify(a.navLabel || a.title).replace(/\//g, '-') || i + 1}`,
+    media: a.images.map((id) => ctx.media(id)).filter((m) => m?.kind === 'image'),
+  }));
+let eagerLeft = 3;
+---
+
+{
+  ctx.gallery.showYearNav && albums.length > 1 && (
+    <nav aria-label="Alben">
+      <ul class="year-nav">
+        {albums.map((a) => (
+          <li>
+            <a href={`#${a.anchor}`}>{a.navLabel || a.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+{
+  albums.map((album) => {
+    const featured = layout !== 'grid' && album.media.length > 0;
+    return (
+      <section class="album" id={album.anchor} aria-labelledby={`${album.anchor}-title`}>
+        <header class="album__head">
+          <h2 id={`${album.anchor}-title`}>{album.title}</h2>
+          {album.credits ? <p class="muted">Fotos: {album.credits}</p> : album.subtitle && <p class="muted">{album.subtitle}</p>}
+        </header>
+        <ul class:list={['gallery', { 'gallery--featured': featured }]}>
+          {album.media.map((m, i) => {
+            const full = m ? pickVariant(m, 1920, 'webp') : undefined;
+            const eager = eagerLeft-- > 0;
+            return (
+              m &&
+              full && (
+                <li class="gallery__item">
+                  <a href={variantUrl(full.file)} data-lightbox={album.title} data-credit={album.credits || m.credit || undefined}>
+                    <Img
+                      id={m.id}
+                      sizes={featured && i === 0 ? '(min-width: 48rem) 50vw, 100vw' : '(min-width: 72rem) 25vw, (min-width: 40rem) 50vw, 100vw'}
+                      loading={eager ? 'eager' : 'lazy'}
+                      fallbackWidth={480}
+                    />
+                    <span class="sr-only">– vergrößern</span>
+                  </a>
+                </li>
+              )
+            );
+          })}
+          {Array.from({ length: album.placeholders }, () => (
+            <li class="gallery__item" aria-hidden="true">
+              <div class="placeholder">
+                <Icon name="camera" />
+                <span>Foto folgt</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })
+}

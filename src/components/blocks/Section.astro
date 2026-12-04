@@ -1,0 +1,72 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Element from '../elements/Element.astro';
+import { renderContext } from '../../server/render';
+import type { Block, Element as El } from '../../lib/blocks';
+import { arr, obj, str } from '../../lib/fields';
+
+interface Props {
+  block: Block;
+  preview?: boolean;
+}
+
+const { block, preview = false } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const look = obj(block.look);
+const style = str(look.style, 'plain');
+const layout = str(block.layout, 'one');
+const two = layout === 'two' || layout === 'two-reverse';
+const anchor = str(look.anchor) || undefined;
+const title = ctx.t(str(block.title));
+const headingId = title ? `h-${block._id}` : undefined;
+const main = arr<El>(block.main);
+const aside = two ? arr<El>(block.aside) : [];
+/** Überschriften der Elemente: h3 unter einer Abschnitts-Überschrift, sonst h2 */
+const hl = title ? 'h3' : 'h2';
+const head = {
+  eyebrow: ctx.t(str(block.eyebrow)),
+  title,
+  lead: ctx.t(str(block.lead)),
+  id: headingId,
+  actions: block.actions,
+};
+const narrow = look.width === 'narrow';
+---
+
+<section
+  class:list={['section', { 'section--tight': look.spacing === 'tight', 'section--alt': style === 'alt' }]}
+  id={anchor}
+  aria-labelledby={headingId}
+  data-block={preview ? block._id : undefined}
+>
+  <div class:list={[narrow ? 'container--narrow' : 'container']}>
+    <div class:list={[{ 'callout reveal': style === 'callout' }]}>
+      {
+        two ? (
+          <div class:list={['split', { 'split--reverse': layout === 'two-reverse', 'split--top': look.align === 'top' }]}>
+            <div class="flow">
+              <SectionHead {...head} />
+              {main.map((el) => (
+                <Element el={el} hl={hl} preview={preview} column />
+              ))}
+            </div>
+            <div class="flow">
+              {aside.map((el) => (
+                <Element el={el} hl={hl} preview={preview} column />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <>
+            <SectionHead {...head} />
+            <div class="flow">
+              {main.map((el) => (
+                <Element el={el} hl={hl} preview={preview} />
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </div>
+</section>

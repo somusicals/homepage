@@ -1,0 +1,76 @@
+---
+import AuthLayout from '../../layouts/AuthLayout.astro';
+import { createToken, getUserByEmail } from '../../server/auth';
+import { config } from '../../server/config';
+import { sendMail, smtpConfigured } from '../../server/mail';
+import { allow } from '../../server/ratelimit';
+import { clientIp, readForm } from '../../server/request';
+import { getDoc } from '../../server/store';
+
+const mailReady = smtpConfigured();
+let sent = false;
+let error = '';
+
+if (Astro.request.method === 'POST' && mailReady) {
+  const form = await readForm(Astro.request, 8 * 1024);
+  const email = String(form.get('email') ?? '').trim().toLowerCase().slice(0, 200);
+  const ip = clientIp(Astro.request, Astro.clientAddress);
+  if (!allow(`forgot-ip:${ip}`, 5, 3600_000) || !allow(`forgot-mail:${email}`, 3, 3600_000)) {
+    error = 'Zu viele Anfragen. Bitte versuche es in einer Stunde noch einmal.';
+  } else {
+    const user = email ? getUserByEmail(email) : undefined;
+    if (user && !user.disabled) {
+      const token = createToken(user.id, 'reset', 2);
+      const club = getDoc('site').club;
+      const link = `${config.siteUrl}/admin/passwort?token=${encodeURIComponent(token)}`;
+      try {
+        await sendMail({
+          to: user.email,
+          subject: `Neues Passwort für das Pflege-Portal (${club.name})`,
+          text: `Hallo ${user.name},\n\nüber diesen Link legst du ein neues Passwort fest (gültig für 2 Stunden):\n${link}\n\nWenn du das nicht angefordert hast, kannst du diese E-Mail einfach ignorieren.\n\nViele Grüße\n${club.name}`,
+        });
+      } catch (err) {
+        console.error('[passwort-vergessen]', err);
+      }
+    }
+    // Immer dieselbe Antwort – verrät nicht, ob es die Adresse gibt
+    sent = true;
+  }
+}
+---
+
+<AuthLayout title="Passwort vergessen">
+  {
+    !mailReady ? (
+      <p class="auth-intro">
+        Der E-Mail-Versand ist noch nicht eingerichtet. Bitte wende dich an einen Administrator – er kann dir unter „Benutzer“ einen neuen Link zum
+        Festlegen des Passworts erstellen.
+      </p>
+    ) : sent ? (
+      <p class="auth-note" role="status">
+        Falls es einen Zugang mit dieser Adresse gibt, haben wir dir eine E-Mail mit einem Link geschickt. Schau auch im Spam-Ordner nach.
+      </p>
+    ) : (
+      <>
+        <p class="auth-intro">Gib die E-Mail-Adresse deines Zugangs ein. Du bekommst einen Link, mit dem du ein neues Passwort festlegst.</p>
+        {error && (
+          <p class="auth-error" role="alert">
+            {error}
+          </p>
+        )}
+        <form method="post" class="auth-form">
+          <div class="field">
+            <label class="field-label" for="email">
+              E-Mail-Adresse
+            </label>
+            <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus />
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">
+            Link anfordern
+          </button>
+        </form>
+      </>
+    )
+  }
+  <p class="auth-links"><a href="/admin/anmelden">Zurück zur Anmeldung</a></p>
+</AuthLayout>

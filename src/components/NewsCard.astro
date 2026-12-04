@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { formatLongDate } from '../lib/dates';
+import type { News } from '../lib/types';
+import { renderContext } from '../server/render';
+
+interface Props {
+  post: News;
+  headingLevel?: 'h2' | 'h3';
+  /** Kompakte Zeile statt Karte */
+  compact?: boolean;
+  /** Bild zeigen */
+  image?: boolean;
+}
+
+const { post, headingLevel = 'h3', compact = false, image = true } = Astro.props;
+const Heading = headingLevel;
+const ctx = renderContext(Astro.locals);
+// Ohne eigenes Bild: Vorschaubild des Videos
+const imageId = [post.image, post.video.url ? post.video.poster : ''].find((id) => id && ctx.media(id)?.kind === 'image');
+const showImage = image && Boolean(imageId);
+---
+
+<article class:list={['card reveal', { 'card--row': compact }]}>
+  {
+    showImage && (
+      <div class="card__media">
+        <Img id={imageId} alt={null} sizes={compact ? '10rem' : '(min-width: 72rem) 33vw, (min-width: 40rem) 50vw, 100vw'} fallbackWidth={480} />
+        {post.video.url && (
+          <span class="card__badge">
+            <Icon name="play" /> Video
+          </span>
+        )}
+      </div>
+    )
+  }
+  <div class="card__body">
+    <p class="meta">
+      <span><Icon name="calendar" /><time datetime={post.date}>{formatLongDate(`${post.date}T12:00:00`)}</time></span>
+    </p>
+    <Heading class="h3"><a class="stretched-link" href={`/aktuelles/${post.slug}`}>{ctx.t(post.title)}</a></Heading>
+    {post.teaser && <p class="muted">{ctx.t(post.teaser)}</p>}
+    <span class="link-arrow" aria-hidden="true">Weiterlesen <Icon name="arrow-right" /></span>
+  </div>
+</article>

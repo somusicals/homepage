@@ -1,0 +1,27 @@
+---
+import Buttons from './Buttons.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  id?: string;
+  actions?: unknown;
+}
+
+const { eyebrow, title, lead, id, actions } = Astro.props;
+const hasActions = Array.isArray(actions) && actions.length > 0;
+---
+
+{
+  (eyebrow || title || lead || hasActions) && (
+    <div class:list={['section-head', { 'section-head--split': hasActions }]}>
+      <div class="stack">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        {title && <h2 id={id}>{title}</h2>}
+        {lead && <p class="lead">{lead}</p>}
+      </div>
+      {hasActions && <Buttons items={actions} small />}
+    </div>
+  )
+}

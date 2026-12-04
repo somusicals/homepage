@@ -1,0 +1,16 @@
+---
+import AdminForbidden from '../../components/AdminForbidden.astro';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { getDoc } from '../../server/store';
+
+const allowed = Astro.locals.user?.role === 'admin';
+if (!allowed) {
+  Astro.response.status = 403;
+  Astro.response.statusText = 'Forbidden';
+}
+const data = allowed ? { value: getDoc('theme'), clubName: getDoc('site').club.name } : undefined;
+---
+
+<AdminLayout title="Design" app={allowed ? 'design' : undefined} data={data} full={allowed}>
+  {!allowed && <AdminForbidden />}
+</AdminLayout>

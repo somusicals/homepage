@@ -1,0 +1,313 @@
+---
+/**
+ * Ein Inhaltselement eines Abschnitts (Text, Bild, Termine, Galerie …).
+ */
+import Icon from '../Icon.astro';
+import Img from '../Img.astro';
+import LinkTo from '../LinkTo.astro';
+import Buttons from '../Buttons.astro';
+import SaleStatus from '../SaleStatus.astro';
+import Dates from './Dates.astro';
+import Gallery from './Gallery.astro';
+import GalleryTeaser from './GalleryTeaser.astro';
+import NewsList from './NewsList.astro';
+import People from './People.astro';
+import Bank from './Bank.astro';
+import ContactForm from './ContactForm.astro';
+import Social from './Social.astro';
+import PrivacySettings from './PrivacySettings.astro';
+import Video from '../Video.astro';
+import { renderContext } from '../../server/render';
+import { pickVariant, variantUrl } from '../../server/media';
+import type { Element as El } from '../../lib/blocks';
+import { arr, bool, num, obj, str, type Obj } from '../../lib/fields';
+
+interface Props {
+  el: El;
+  /** Überschriften-Ebene für Titel innerhalb des Elements */
+  hl: 'h2' | 'h3';
+  preview?: boolean;
+  /** Element steht in einer von zwei Spalten */
+  column?: boolean;
+}
+
+const { el, hl, preview = false, column = false } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const H = hl;
+const type = el.type;
+const imgSizes = column ? '(min-width: 56rem) 45vw, 100vw' : '(min-width: 76rem) 72rem, 100vw';
+
+/** Großansicht-Link eines Bilds */
+const large = (id: string) => {
+  const m = ctx.media(id);
+  const v = m ? pickVariant(m, 1920, 'webp') : undefined;
+  return v ? variantUrl(v.file) : undefined;
+};
+
+const image = type === 'image' ? ctx.media(str(el.image)) : undefined;
+/** Darstellungs-Option (Element → Element-Einstellungen → Standard) */
+const opt = <T,>(name: string) => ctx.opt<T>(el, type, name);
+const portraitIds = type === 'portraits' ? arr<string>(el.images).filter((id) => ctx.media(id)?.kind === 'image') : [];
+const portraitGroup = `portraits-${el._id}`;
+const poster = type === 'poster' ? ctx.media(ctx.season.poster) : undefined;
+const items = arr<Obj>(el.items);
+---
+
+<div class:list={['el', `el--${type}`]} data-el={preview ? el._id : undefined}>
+  {
+    type === 'text' && (
+      <div class:list={['prose', { 'prose--lead': el.size === 'lead', 'prose--small': el.size === 'small' }]} set:html={ctx.html(str(el.body))} />
+    )
+  }
+
+  {
+    type === 'image' && image && (
+      <figure class="figure reveal">
+        <div class:list={[opt<boolean>('framed') ? 'framed' : 'unframed']}>
+          {opt<boolean>('lightbox') ? (
+            <a href={large(image.id)} data-lightbox={str(el.caption) || 'Bild'} data-credit={str(el.credit) || image.credit}>
+              <Img id={image.id} alt={str(el.alt)} sizes={imgSizes} />
+              <span class="sr-only">– vergrößern</span>
+            </a>
+          ) : (
+            <Img id={image.id} alt={str(el.alt)} sizes={imgSizes} />
+          )}
+          {(str(el.credit) || image.credit) && <p class="credit">Foto: {str(el.credit) || image.credit}</p>}
+        </div>
+        {str(el.caption) && <figcaption class="caption">{str(el.caption)}</figcaption>}
+      </figure>
+    )
+  }
+
+  {/* Im Editor sichtbar machen, wo ein Bild noch fehlt (auf der Website erscheint dann nichts) */}
+  {type === 'image' && !image && preview && <p class="preview-hidden">Bild – noch nicht ausgewählt</p>}
+
+  {type === 'buttons' && <Buttons items={el.items} />}
+
+  {
+    type === 'facts' && items.length > 0 && (
+      <ul class="facts">
+        {items.map((f) => (
+          <li class="reveal">
+            <b>{ctx.t(str(f.value))}</b>
+            {str(f.label) && <span>{str(f.label)}</span>}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    type === 'checklist' &&
+      items.length > 0 &&
+      (bool(el.boxed) ? (
+        <div class="info-box reveal">
+          {str(el.title) && <H class="h3">{str(el.title)}</H>}
+          <ul class="checklist">
+            {items.map((i) => (
+              <li>
+                <Icon name="check" />
+                <span>{ctx.t(str(i.text))}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div class="stack">
+          {str(el.title) && <H class="h3">{str(el.title)}</H>}
+          <ul class="checklist">
+            {items.map((i) => (
+              <li>
+                <Icon name="check" />
+                <span>{ctx.t(str(i.text))}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+  }
+
+  {
+    type === 'infoBoxes' && items.length > 0 && (
+      <div class:list={['grid', { 'grid--small': el.size === 'small' }]}>
+        {items.map((b) => {
+          const link = ctx.link(str(b.linkHref));
+          return (
+            <div class="info-box reveal">
+              {str(b.icon) && (
+                <span class="info-box__icon">
+                  <Icon name={str(b.icon)} />
+                </span>
+              )}
+              {str(b.title) && <H class="h3">{str(b.title)}</H>}
+              {str(b.text) && <div class="prose" set:html={ctx.html(str(b.text))} />}
+              {link && str(b.linkLabel) && (
+                <LinkTo href={str(b.linkHref)} class="link-arrow">
+                  {link.download && <Icon name="download" />}
+                  {ctx.t(str(b.linkLabel))}
+                  {!link.download && <Icon name={link.external ? 'external' : 'arrow-right'} />}
+                </LinkTo>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    )
+  }
+
+  {
+    type === 'cards' && items.length > 0 && (
+      <div class:list={['grid', `cards--${opt<string>('ratio')}`]}>
+        {items.map((c) => {
+          const link = ctx.link(str(c.href));
+          return (
+            <article class="card reveal">
+              {ctx.media(str(c.image)) && (
+                <div class="card__media">
+                  <Img id={str(c.image)} alt={null} sizes="(min-width: 40rem) 50vw, 100vw" />
+                </div>
+              )}
+              <div class="card__body">
+                {str(c.eyebrow) && <p class="eyebrow">{str(c.eyebrow)}</p>}
+                <H class="h3">
+                  {link ? (
+                    <LinkTo href={str(c.href)} class="stretched-link">
+                      {ctx.t(str(c.title))}
+                    </LinkTo>
+                  ) : (
+                    ctx.t(str(c.title))
+                  )}
+                </H>
+                {str(c.text) && <p class="muted">{ctx.t(str(c.text))}</p>}
+                {link && str(c.linkLabel) && (
+                  <span class="link-arrow" aria-hidden="true">
+                    {str(c.linkLabel)} <Icon name="arrow-right" />
+                  </span>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )
+  }
+
+  {
+    type === 'steps' && items.length > 0 && (
+      <ol class="steps">
+        {items.map((s) => (
+          <li class="reveal">
+            <H class="h3">{str(s.title)}</H>
+            {str(s.text) && <p class="muted">{str(s.text)}</p>}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {type === 'dates' && <Dates note={ctx.t(str(el.note))} />}
+
+  {
+    type === 'program' && (
+      <div class="stack">
+        {el.showIntro !== false && ctx.season.intro && <p class="lead">{ctx.season.intro}</p>}
+        {ctx.season.program.length > 0 && (
+          <div class="program">
+            {ctx.season.program.map((item, i) => (
+              <article class="program__item reveal">
+                <span class="program__num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {item.part && <p class="program__part">{item.part}</p>}
+                <H class="h3">{item.title}</H>
+                {item.text && <p class="muted">{item.text}</p>}
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  {
+    type === 'poster' && poster && (
+      <figure class="framed reveal">
+        {opt<boolean>('lightbox') ? (
+          <a href={large(poster.id)} data-lightbox={`Plakat ${ctx.season.title}`}>
+            <Img id={poster.id} alt={ctx.season.posterAlt} sizes={imgSizes} />
+            <span class="sr-only">– vergrößern</span>
+          </a>
+        ) : (
+          <Img id={poster.id} alt={ctx.season.posterAlt} sizes={imgSizes} />
+        )}
+      </figure>
+    )
+  }
+
+  {type === 'saleStatus' && <SaleStatus plain />}
+
+  {
+    type === 'bigNumber' && (
+      <div class="stack reveal">
+        <p class="big-number">{ctx.t(str(el.value))}</p>
+        {str(el.text) && <div class="prose prose--lead" set:html={ctx.html(str(el.text))} />}
+      </div>
+    )
+  }
+
+  {type === 'bank' && <Bank el={el} />}
+
+  {type === 'people' && <People el={el} lightbox={opt<boolean>('lightbox')} />}
+
+  {
+    type === 'portraits' && (
+      <>
+        <ul class:list={['portraits', `portraits--${opt<string>('shape')}`, `portraits--${opt<string>('size')}`]}>
+          {portraitIds.map((id) => {
+            const m = ctx.media(id)!;
+            const name = opt<boolean>('captions') ? m.alt : '';
+            const credit = str(el.credit) || m.credit;
+            return (
+              <li class="reveal">
+                {opt<boolean>('lightbox') ? (
+                  <a class="portraits__photo" href={large(id)} data-lightbox={portraitGroup} data-lightbox-title="Porträts" data-caption={m.alt || undefined} data-credit={credit || undefined}>
+                    <Img id={id} sizes="(min-width: 72rem) 20vw, (min-width: 40rem) 33vw, 50vw" />
+                    <span class="sr-only">– vergrößern</span>
+                  </a>
+                ) : (
+                  <div class="portraits__photo">
+                    <Img id={id} sizes="(min-width: 72rem) 20vw, (min-width: 40rem) 33vw, 50vw" />
+                  </div>
+                )}
+                {name && <p class="portraits__name">{name}</p>}
+              </li>
+            );
+          })}
+          {Array.from({ length: num(el.placeholders) }, () => (
+            <li aria-hidden="true" class="portraits__placeholder">
+              <div class="placeholder portraits__photo">
+                <Icon name="camera" />
+                <span>Porträt folgt</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {str(el.credit) && <p class="credit after-list">Fotos: {str(el.credit)}</p>}
+      </>
+    )
+  }
+
+  {type === 'news' && <NewsList limit={num(el.limit, 3)} hl={hl} layout={opt<string>('layout')} images={opt<boolean>('images')} />}
+
+  {type === 'galleryTeaser' && <GalleryTeaser el={el} click={opt<string>('click')} layout={opt<string>('layout')} />}
+
+  {type === 'gallery' && <Gallery layout={opt<string>('layout')} />}
+
+  {type === 'video' && <Video video={obj(el.video)} caption={str(el.caption)} sizes={imgSizes} preview={preview} />}
+
+  {type === 'privacySettings' && <PrivacySettings hl={hl} />}
+
+  {type === 'social' && <Social style={str(el.style, 'buttons')} />}
+
+  {type === 'contactForm' && <ContactForm />}
+</div>

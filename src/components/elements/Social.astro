@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+import { renderContext } from '../../server/render';
+
+interface Props {
+  style: string;
+}
+
+const { style } = Astro.props;
+const social = renderContext(Astro.locals).site.social.filter((s) => s.url);
+---
+
+{
+  social.length > 0 && (
+    <div class="cluster">
+      {social.map((s) => (
+        <a class={style === 'links' ? 'link-arrow' : 'btn'} href={s.url} rel="noopener" target="_blank">
+          <Icon name={s.icon} /> {s.label}
+          <span class="sr-only">(öffnet in neuem Tab)</span>
+        </a>
+      ))}
+    </div>
+  )
+}

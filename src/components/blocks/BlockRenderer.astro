@@ -1,0 +1,27 @@
+---
+import Hero from './Hero.astro';
+import Section from './Section.astro';
+import type { Block } from '../../lib/blocks';
+
+interface Props {
+  blocks: Block[];
+  preview?: boolean;
+}
+
+const { blocks, preview = false } = Astro.props;
+const visible = blocks.filter((b) => !b.hidden || preview);
+---
+
+{
+  visible.map((block, i) =>
+    block.hidden ? (
+      <div class="preview-hidden" data-block={block._id}>
+        <p>Ausgeblendeter Abschnitt – nur im Pflege-Portal sichtbar</p>
+      </div>
+    ) : block.type === 'hero' ? (
+      <Hero block={block} first={i === 0} preview={preview} />
+    ) : (
+      <Section block={block} preview={preview} />
+    ),
+  )
+}

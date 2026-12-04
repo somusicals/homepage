@@ -1,0 +1,139 @@
+---
+/**
+ * Rahmen des Pflege-Portals: Navigation links, Inhalt rechts.
+ * Interaktive Teile sind Preact-Apps (src/admin), die ihre Startdaten als JSON bekommen.
+ */
+import '@fontsource-variable/inter';
+import '../styles/admin.css';
+import { iconPaths, type IconName } from '../lib/icons';
+import { getDoc } from '../server/store';
+
+interface Props {
+  title: string;
+  /** Name der Preact-App (siehe src/admin/main.tsx) */
+  app?: string;
+  data?: unknown;
+  /** Volle Breite ohne Innenabstand (Seiten-Editor, Design) */
+  full?: boolean;
+}
+
+const { title, app, data = {}, full = false } = Astro.props;
+const user = Astro.locals.user!;
+const isAdmin = user.role === 'admin';
+const club = getDoc('site').club;
+const path = Astro.url.pathname;
+
+type NavItem = { href: string; label: string; icon: IconName; admin?: boolean };
+const groups: { label?: string; items: NavItem[] }[] = [
+  {
+    items: [
+      { href: '/admin', label: 'Übersicht', icon: 'home' },
+      { href: '/admin/seiten', label: 'Seiten', icon: 'layout' },
+      { href: '/admin/beitraege', label: 'Aktuelles', icon: 'newspaper' },
+      { href: '/admin/einstellungen/season', label: 'Termine & Spielzeit', icon: 'calendar' },
+      { href: '/admin/staende', label: 'Geplante Stände', icon: 'layers' },
+      { href: '/admin/einstellungen/gallery', label: 'Galerie', icon: 'camera' },
+      { href: '/admin/mediathek', label: 'Mediathek', icon: 'image' },
+    ],
+  },
+  {
+    label: 'Website',
+    items: [
+      { href: '/admin/design', label: 'Design', icon: 'palette', admin: true },
+      { href: '/admin/einstellungen/elements', label: 'Element-Einstellungen', icon: 'sliders', admin: true },
+      { href: '/admin/einstellungen/navigation', label: 'Menü & Fußzeile', icon: 'menu', admin: true },
+      { href: '/admin/einstellungen/site', label: 'Vereinsdaten', icon: 'info', admin: true },
+      { href: '/admin/einstellungen/seo', label: 'Suchmaschinen (SEO)', icon: 'search', admin: true },
+      { href: '/admin/einstellungen/contact', label: 'Kontaktformular', icon: 'mail', admin: true },
+      { href: '/admin/einstellungen/smtp', label: 'E-Mail-Versand', icon: 'send', admin: true },
+      { href: '/admin/einstellungen/redirects', label: 'Weiterleitungen', icon: 'shuffle', admin: true },
+      { href: '/admin/benutzer', label: 'Benutzer', icon: 'users', admin: true },
+      { href: '/admin/sicherung', label: 'Sicherung', icon: 'database', admin: true },
+    ],
+  },
+];
+
+const isCurrent = (href: string) => (href === '/admin' ? path === '/admin' : path === href || path.startsWith(`${href}/`));
+const icon = (name: IconName) => iconPaths[name];
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Pflege-Portal · {club.name}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  </head>
+  <body class:list={['adm', { 'adm--full': full }]}>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <aside class="adm-side">
+      <div class="adm-brand">
+        <a href="/admin">
+          <strong>{club.name}</strong>
+          <span>Pflege-Portal</span>
+        </a>
+      </div>
+      <button class="adm-menu-button btn btn--ghost" type="button" popovertarget="adm-nav" aria-controls="adm-nav">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icon('menu')} />
+        Menü
+      </button>
+      <nav id="adm-nav" class="adm-nav" aria-label="Pflege-Portal" popover="auto">
+        {
+          groups.map((g) => (
+            <div class="adm-nav-group">
+              {g.label && <p class="adm-nav-label">{g.label}</p>}
+              <ul>
+                {g.items
+                  .filter((i) => !i.admin || isAdmin)
+                  .map((i) => (
+                    <li>
+                      <a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icon(i.icon)} />
+                        {i.label}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+        <div class="adm-nav-group adm-nav-user">
+          <ul>
+            <li>
+              <a href="/" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icon('external')} />
+                Website ansehen
+              </a>
+            </li>
+            <li>
+              <a href="/admin/konto" aria-current={isCurrent('/admin/konto') ? 'page' : undefined}>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icon('user')} />
+                {user.name}
+              </a>
+            </li>
+            <li>
+              <form method="post" action="/admin/abmelden">
+                <button type="submit" class="adm-nav-button">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icon('logout')} />
+                  Abmelden
+                </button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+    <main id="inhalt" class="adm-main" tabindex="-1">
+      <slot />
+      {app && <div id="app" data-app={app} />}
+    </main>
+    {app && <script type="application/json" id="app-data" set:html={json} />}
+    <script>
+      import '../admin/main.tsx';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+---
+import Icon from '../Icon.astro';
+import Img from '../Img.astro';
+import { initials, renderContext } from '../../server/render';
+import { pickVariant, variantUrl } from '../../server/media';
+import type { Element } from '../../lib/blocks';
+import { arr, str, type Obj } from '../../lib/fields';
+
+interface Props {
+  el: Element;
+  /** Fotos groß öffnen */
+  lightbox?: boolean;
+}
+
+const { el, lightbox = false } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const people =
+  el.source === 'custom'
+    ? arr<Obj>(el.items).map((p) => ({ name: str(p.name), role: str(p.role), image: str(p.image), email: str(p.email) }))
+    : ctx.site.board.map((p) => ({ name: p.name, role: p.role, image: '', email: '' }));
+const email = ctx.site.club.email;
+const large = (id: string) => {
+  const m = ctx.media(id);
+  const v = m ? pickVariant(m, 1920, 'webp') : undefined;
+  return v ? variantUrl(v.file) : undefined;
+};
+---
+
+<div class="grid">
+  {
+    people
+      .filter((p) => p.name)
+      .map((p) => (
+        <div class="person reveal">
+          {ctx.media(p.image)?.kind === 'image' ? (
+            lightbox ? (
+              <a href={large(p.image)} data-lightbox={`personen-${el._id}`} data-lightbox-title="Personen" data-caption={[p.name, p.role].filter(Boolean).join(' – ')}>
+                <Img id={p.image} alt={null} class="avatar avatar--photo" sizes="4rem" fallbackWidth={480} />
+                <span class="sr-only">Foto von {p.name} vergrößern</span>
+              </a>
+            ) : (
+              <Img id={p.image} alt={null} class="avatar avatar--photo" sizes="4rem" fallbackWidth={480} />
+            )
+          ) : (
+            <span class="avatar" aria-hidden="true">
+              {initials(p.name)}
+            </span>
+          )}
+          <div>
+            <strong>{p.name}</strong>
+            {p.role && <span class="muted">{p.role}</span>}
+            {p.email && (
+              <>
+                <br />
+                <a href={`mailto:${p.email}`}>{p.email}</a>
+              </>
+            )}
+          </div>
+        </div>
+      ))
+  }
+  {
+    el.showContact !== false && email && (
+      <div class="person reveal">
+        <span class="avatar" aria-hidden="true">
+          <Icon name="mail" />
+        </span>
+        <div>
+          <strong>Kontakt</strong>
+          <a href={`mailto:${email}`}>{email}</a>
+        </div>
+      </div>
+    )
+  }
+</div>

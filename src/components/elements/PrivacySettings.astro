@@ -1,0 +1,23 @@
+---
+/** Datenschutz-Einstellungen für Besucher: Erlaubnis für YouTube-Videos ansehen und widerrufen (gespeichert nur im Browser) */
+import Icon from '../Icon.astro';
+
+interface Props {
+  hl: 'h2' | 'h3';
+}
+const H = Astro.props.hl;
+---
+
+<div class="info-box privacy-settings" data-consent-settings>
+  <H class="h3">
+    <Icon name="shield" /> Deine Einstellungen für externe Inhalte
+  </H>
+  <p>
+    <strong>YouTube-Videos:</strong>
+    <span data-consent-state>Videos laden erst, wenn du auf „Video abspielen“ klickst.</span>
+  </p>
+  <p>
+    <button type="button" class="btn btn--secondary" data-consent-toggle hidden></button>
+  </p>
+  <p class="muted small">Die Einstellung wird nur in deinem Browser gespeichert (Local Storage, Eintrag „consent-youtube“) und nicht an uns übertragen.</p>
+</div>

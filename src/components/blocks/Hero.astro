@@ -1,0 +1,89 @@
+---
+import Icon from '../Icon.astro';
+import Img from '../Img.astro';
+import Buttons from '../Buttons.astro';
+import SaleStatus from '../SaleStatus.astro';
+import { renderContext } from '../../server/render';
+import type { Block } from '../../lib/blocks';
+import { str } from '../../lib/fields';
+
+interface Props {
+  block: Block;
+  /** Erster Abschnitt der Seite → Bild sofort laden */
+  first: boolean;
+  preview?: boolean;
+}
+
+const { block, first, preview = false } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const media = ctx.media(str(block.image));
+const hasImage = media?.kind === 'image';
+const credit = str(block.credit) || media?.credit || '';
+const large = block.variant === 'large';
+const headingId = `h-${block._id}`;
+const loading = first ? 'eager' : 'lazy';
+const fetchpriority = first ? 'high' : undefined;
+const eyebrow = ctx.t(str(block.eyebrow));
+const accent = ctx.t(str(block.accent));
+const title = ctx.t(str(block.title));
+const lead = ctx.t(str(block.lead));
+const { premiere, tokens } = ctx;
+---
+
+{
+  large ? (
+    <section class:list={['hero', { 'hero--plain': !hasImage }]} aria-labelledby={headingId} data-block={preview ? block._id : undefined}>
+      {hasImage && (
+        <Img id={media.id} alt={str(block.alt)} class="hero__media" sizes="100vw" loading={loading} fetchpriority={fetchpriority} fallbackWidth={1600} />
+      )}
+      <div class="container hero__content">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 id={headingId} class="hero__title">
+          {accent && <span class="accent">{accent}</span>}
+          {title}
+        </h1>
+        {lead && <p class="hero__lead">{lead}</p>}
+        {block.saleStatus === true && <SaleStatus />}
+        <Buttons items={block.buttons} onImage={hasImage} />
+        {block.meta === true && premiere && (
+          <p class="hero__meta">
+            <span>
+              <Icon name="calendar" /> {tokens.zeitraum.text}
+            </span>
+            {ctx.site.venue.name && (
+              <span>
+                <Icon name="pin" />{' '}
+                {ctx.venueMap ? (
+                  <a class="venue-link" href={ctx.venueMap} target="_blank" rel="noopener">
+                    {ctx.site.venue.name}
+                    <span class="sr-only"> (Karte, öffnet in neuem Tab)</span>
+                  </a>
+                ) : (
+                  ctx.site.venue.name
+                )}
+              </span>
+            )}
+            <span data-countdown={premiere.start}>
+              Premiere: {premiere.weekday}, {premiere.day}. {premiere.month}
+            </span>
+          </p>
+        )}
+      </div>
+      {hasImage && credit && <p class="credit">Foto: {credit}</p>}
+    </section>
+  ) : (
+    <section class:list={['page-hero', { 'page-hero--plain': !hasImage }]} aria-labelledby={headingId} data-block={preview ? block._id : undefined}>
+      {hasImage && (
+        <Img id={media.id} alt={str(block.alt)} class="page-hero__media" sizes="100vw" loading={loading} fetchpriority={fetchpriority} fallbackWidth={1600} />
+      )}
+      <div class="container stack">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 id={headingId}>{title}</h1>
+        {lead && <p class="page-hero__lead">{lead}</p>}
+        {block.saleStatus === true && <SaleStatus />}
+        <Buttons items={block.buttons} onImage={hasImage} />
+      </div>
+      {hasImage && credit && <p class="credit">Foto: {credit}</p>}
+    </section>
+  )
+}

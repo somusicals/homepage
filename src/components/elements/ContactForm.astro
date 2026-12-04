@@ -1,0 +1,149 @@
+---
+/**
+ * Kontaktformular. Funktioniert ohne JavaScript (normales Absenden mit Weiterleitung zurück);
+ * mit JavaScript wird ohne Neuladen gesendet und das Ergebnis angesagt.
+ */
+import Icon from '../Icon.astro';
+import { contactAvailable, contactErrors, formToken, recipientValue, type ContactErrorCode } from '../../server/contact';
+import { renderContext } from '../../server/render';
+
+const ctx = renderContext(Astro.locals);
+const contact = ctx.contact;
+const available = contactAvailable(contact);
+const params = Astro.url.searchParams;
+const wanted = params.get('thema') ?? '';
+const recipients = contact.recipients.map((r, i) => ({ value: recipientValue(r, i), label: r.label }));
+const selected = recipients.find((r) => r.value === wanted)?.value ?? recipients[0]?.value;
+const asRadios = recipients.length <= 5;
+const sent = params.get('gesendet') === '1';
+const errorCode = params.get('fehler') as ContactErrorCode | null;
+const serverError = errorCode && errorCode in contactErrors ? contactErrors[errorCode] : '';
+const email = ctx.site.club.email;
+---
+
+<div class="contact" id="kontaktformular">
+  {
+    !available ? (
+      <div class="notice">
+        <Icon name="info" />
+        <p>
+          {'Das Kontaktformular ist gerade nicht verfügbar. '}
+          {email && (
+            <>
+              {'Schreib uns gerne direkt an '}
+              <a href={`mailto:${email}`}>{email}</a>.
+            </>
+          )}
+        </p>
+      </div>
+    ) : (
+      <form class="contact-form" method="post" action="/api/kontakt" data-contact-form>
+        <input type="hidden" name="t" value={formToken()} />
+        <input type="hidden" name="zurueck" value={Astro.url.pathname} />
+
+        {asRadios ? (
+          <fieldset class="field">
+            <legend>
+              Worum geht es? <span aria-hidden="true">*</span>
+            </legend>
+            <div class="choices">
+              {recipients.map((r, i) => (
+                <label class="choice">
+                  <input type="radio" name="thema" value={r.value} checked={r.value === selected} required={i === 0} />
+                  <span>{r.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ) : (
+          <div class="field">
+            <label for="cf-thema">
+              Worum geht es? <span aria-hidden="true">*</span>
+            </label>
+            <select id="cf-thema" name="thema" required>
+              {recipients.map((r) => (
+                <option value={r.value} selected={r.value === selected}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-name">
+              Dein Name <span aria-hidden="true">*</span>
+            </label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required data-error="cf-name-error" enterkeyhint="next" />
+            <p id="cf-name-error" class="field-error">
+              <Icon name="alert" />
+              Bitte gib deinen Namen ein.
+            </p>
+          </div>
+          <div class="field">
+            <label for="cf-email">
+              Deine E-Mail-Adresse <span aria-hidden="true">*</span>
+            </label>
+            <span id="cf-email-hint" class="hint">Hierhin geht unsere Antwort und eine Eingangsbestätigung.</span>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="200"
+              required
+              aria-describedby="cf-email-hint"
+              data-error="cf-email-error"
+              enterkeyhint="next"
+            />
+            <p id="cf-email-error" class="field-error">
+              <Icon name="alert" />
+              Bitte gib eine E-Mail-Adresse im Format name@beispiel.de ein.
+            </p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cf-nachricht">
+            Deine Nachricht <span aria-hidden="true">*</span>
+          </label>
+          <span id="cf-nachricht-hint" class="hint">Mindestens 10 Zeichen.</span>
+          <textarea
+            id="cf-nachricht"
+            name="nachricht"
+            rows="7"
+            minlength="10"
+            maxlength="5000"
+            required
+            aria-describedby="cf-nachricht-hint"
+            data-error="cf-nachricht-error"></textarea>
+          <p id="cf-nachricht-error" class="field-error">
+            <Icon name="alert" />
+            Bitte schreib uns eine Nachricht mit mindestens 10 Zeichen.
+          </p>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="cf-website">Website (bitte leer lassen)</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        {contact.privacyNote && <div class="prose prose--small" set:html={ctx.html(contact.privacyNote)} />}
+
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" data-submit>
+            <Icon name="send" />
+            Nachricht senden
+          </button>
+          <p class:list={['form-status', { 'form-status--ok': sent, 'form-status--error': !!serverError }]} role="status" data-form-status>
+            {sent ? contact.successMessage : serverError}
+          </p>
+        </div>
+      </form>
+    )
+  }
+</div>

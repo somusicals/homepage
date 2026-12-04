@@ -1,0 +1,20 @@
+---
+import AdminForbidden from '../../components/AdminForbidden.astro';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { listUsers } from '../../server/auth';
+import { get } from '../../server/db';
+
+const user = Astro.locals.user!;
+const allowed = user.role === 'admin';
+if (!allowed) {
+  Astro.response.status = 403;
+  Astro.response.statusText = 'Forbidden';
+}
+const users = allowed
+  ? listUsers().map((u) => ({ ...u, pending: !get<{ p: string | null }>('SELECT password_hash AS p FROM users WHERE id = ?', u.id)?.p }))
+  : [];
+---
+
+<AdminLayout title="Benutzer" app={allowed ? 'users' : undefined} data={{ users, me: user.id }}>
+  {!allowed && <AdminForbidden />}
+</AdminLayout>

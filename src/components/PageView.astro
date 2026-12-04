@@ -1,0 +1,60 @@
+---
+/** Darstellung einer Seite aus dem Baukasten (auch für die 404-Seite) */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlockRenderer from './blocks/BlockRenderer.astro';
+import { usedElementTypes, type Block } from '../lib/blocks';
+import { str } from '../lib/fields';
+import type { Page } from '../lib/types';
+import { renderContext } from '../server/render';
+import { eventsJsonLd } from '../server/structured';
+
+interface Props {
+  page: Page | undefined;
+  preview?: boolean;
+  /** Abweichende Abschnitte, z. B. eine ältere Version */
+  blocks?: Block[];
+}
+
+const { page, preview = false } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const blocks = Astro.props.blocks ?? (page ? (preview ? (page.draft ?? page.blocks) : page.blocks) : []);
+const used = usedElementTypes(blocks);
+const hero = blocks.find((b) => b.type === 'hero' && !b.hidden);
+const isHome = page?.slug === '';
+const title = page ? ctx.t(page.seoTitle || page.title) : 'Seite nicht gefunden';
+const homeTitle = isHome ? ctx.t(page?.seoTitle) || ctx.t(ctx.seo.titles.home) || title : undefined;
+---
+
+<BaseLayout
+  title={isHome ? undefined : title}
+  fullTitle={homeTitle}
+  description={ctx.t(page?.description)}
+  image={page?.shareImage || str(hero?.image)}
+  imageAlt={page?.shareImage ? undefined : str(hero?.alt)}
+  noindex={page?.noindex || page?.slug === '404'}
+  jsonLd={used.has('dates') && ctx.seo.indexing.events ? eventsJsonLd(ctx) : []}
+  preview={preview}
+>
+  {
+    page ? (
+      <BlockRenderer blocks={blocks} preview={preview} />
+    ) : (
+      <section class="page-hero page-hero--plain">
+        <div class="container stack">
+          <p class="eyebrow">Fehler 404</p>
+          <h1>Seite nicht gefunden</h1>
+          <p>
+            <a href="/">Zur Startseite</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+  {
+    preview && (
+      <script>
+        import '../scripts/preview.ts';
+      </script>
+    )
+  }
+</BaseLayout>

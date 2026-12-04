@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+---
+
+<dialog class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+  <div class="lightbox__bar">
+    <h2 id="lightbox-title" data-lightbox-title>Galerie</h2>
+    <form method="dialog">
+      <button class="icon-btn" type="submit" autofocus>
+        <Icon name="close" />
+        <span class="sr-only">Schließen</span>
+      </button>
+    </form>
+  </div>
+  <div class="lightbox__stage">
+    <img data-lightbox-img alt="" decoding="async" />
+    <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev>
+      <Icon name="chevron-left" />
+      <span class="sr-only">Vorheriges Bild</span>
+    </button>
+    <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" data-lightbox-next>
+      <Icon name="chevron-right" />
+      <span class="sr-only">Nächstes Bild</span>
+    </button>
+  </div>
+  <p class="lightbox__caption" data-lightbox-caption aria-live="polite"></p>
+</dialog>

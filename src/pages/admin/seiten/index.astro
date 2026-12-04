@@ -1,0 +1,17 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { listPages } from '../../../server/store';
+
+const pages = listPages().map((p) => ({
+  id: p.id,
+  slug: p.slug,
+  title: p.title,
+  status: p.status,
+  system: p.system,
+  hasDraft: p.draft !== null,
+  updatedAt: p.updatedAt,
+  publishedAt: p.publishedAt,
+}));
+---
+
+<AdminLayout title="Seiten" app="pages" data={{ pages }} />

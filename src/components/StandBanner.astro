@@ -1,0 +1,24 @@
+---
+/** Hinweis während der Vorschau eines geplanten Stands (nur für angemeldete Personen sichtbar) */
+import type { StandView } from '../server/render';
+
+interface Props {
+  stand: StandView;
+}
+const { stand } = Astro.props;
+const when = stand.scheduledAt
+  ? new Intl.DateTimeFormat('de-DE', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date(stand.scheduledAt))
+  : '';
+const back = `/admin/staende/vorschau-beenden?weiter=${encodeURIComponent(Astro.url.pathname)}`;
+---
+
+<aside class="stand-banner" aria-label="Vorschau eines geplanten Stands">
+  <p>
+    <strong>Vorschau: „{stand.name}“</strong>
+    <span>{when ? `geht am ${when} Uhr live` : 'noch kein Zeitpunkt festgelegt'} · Besucher sehen weiterhin die aktuelle Website.</span>
+  </p>
+  <nav>
+    <a href={`/admin/staende#stand-${stand.id}`}>Zum Stand</a>
+    <a href={back}>Vorschau beenden</a>
+  </nav>
+</aside>

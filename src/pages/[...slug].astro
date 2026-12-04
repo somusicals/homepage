@@ -1,0 +1,44 @@
+---
+/**
+ * Alle Seiten aus dem Baukasten. Mit ?vorschau=1 sehen angemeldete Personen den Entwurf,
+ * mit ?vorschau=stand-<id> (oder dem Vorschau-Cookie) die Fassung eines geplanten Stands.
+ */
+import PageView from '../components/PageView.astro';
+import { standView } from '../server/releases';
+import { getPageBySlug, getRevision, mediaKinds } from '../server/store';
+import { normalizeBlocks } from '../server/validate';
+
+const slug = (Astro.params.slug ?? '').replace(/\/+$/, '');
+const user = Astro.locals.user;
+const previewParam = Astro.url.searchParams.get('vorschau');
+const preview = Boolean(user) && previewParam !== null;
+
+const standParam = /^stand-(\d+)$/.exec(previewParam ?? '');
+if (preview && standParam) Astro.locals.stand = standView(Number(standParam[1]));
+const stand = Astro.locals.stand;
+
+let page = getPageBySlug(slug);
+// Eine versteckte Seite, die ein Stand enthält, geht mit ihm online – in seiner Vorschau ist sie also sichtbar
+const inStand = Boolean(page && stand?.pages.has(page.id));
+const missing = !page || (page.status === 'hidden' && !preview && !inStand);
+if (missing || slug === '404') {
+  Astro.response.status = 404;
+  Astro.response.statusText = 'Not Found';
+  if (missing) page = getPageBySlug('404');
+}
+
+let blocks;
+// Live-Vorschau im Editor: der noch nicht gespeicherte Stand kommt per POST (die Vorschau tauscht dann nur Geändertes aus)
+let posted;
+if (preview && Astro.request.method === 'POST') {
+  const body = (await Astro.request.json().catch(() => null)) as { blocks?: unknown } | null;
+  if (body && Array.isArray(body.blocks)) posted = normalizeBlocks(body.blocks, mediaKinds(), false);
+}
+const rev = /^version-(\d+)$/.exec(previewParam ?? '');
+if (page && posted && !missing) blocks = posted;
+else if (page && stand?.pages.has(page.id)) blocks = stand.pages.get(page.id);
+// Ältere Version ansehen: ?vorschau=version-<id>
+else if (preview && page && rev) blocks = getRevision(page.id, Number(rev[1]));
+---
+
+<PageView page={page} preview={preview} blocks={blocks} />

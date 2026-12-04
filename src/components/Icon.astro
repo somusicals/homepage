@@ -1,0 +1,31 @@
+---
+/**
+ * Dekoratives Icon (aria-hidden) – die Beschriftung kommt immer aus sichtbarem oder sr-only-Text.
+ */
+import { iconPaths, isIconName, type IconName } from '../lib/icons';
+
+interface Props {
+  name: IconName | string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const path = isIconName(name) ? iconPaths[name] : '';
+---
+
+{
+  path && (
+    <svg
+      class:list={['icon', className]}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      set:html={path}
+    />
+  )
+}

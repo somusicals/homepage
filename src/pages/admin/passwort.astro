@@ -1,0 +1,79 @@
+---
+/** Passwort festlegen (Einladung) oder zurücksetzen – über einen Einmal-Link */
+import AuthLayout from '../../layouts/AuthLayout.astro';
+import { AuthError, consumeToken, createSession, getUser, peekToken, setPassword } from '../../server/auth';
+import { readForm } from '../../server/request';
+import { setSessionCookie } from '../../server/session';
+
+const token = Astro.url.searchParams.get('token') ?? '';
+const info = peekToken(token);
+const user = info ? getUser(info.userId) : undefined;
+const invite = info?.purpose === 'invite';
+let error = '';
+
+if (Astro.request.method === 'POST' && info && user && !user.disabled) {
+  const form = await readForm(Astro.request, 8 * 1024);
+  try {
+    await setPassword(user.id, String(form.get('password') ?? ''));
+    consumeToken(token);
+    setSessionCookie(Astro.cookies, createSession(user.id, Astro.request.headers.get('user-agent') ?? ''));
+    return Astro.redirect('/admin', 303);
+  } catch (err) {
+    if (!(err instanceof AuthError)) throw err;
+    error = err.message;
+    Astro.response.status = 400;
+    Astro.response.statusText = 'Bad Request';
+  }
+}
+---
+
+<AuthLayout title={invite ? 'Willkommen!' : 'Neues Passwort'}>
+  {
+    !info || !user || user.disabled ? (
+      <>
+        <p class="auth-error" role="alert">
+          Dieser Link ist ungültig oder abgelaufen.
+        </p>
+        <p class="auth-links">
+          <a href="/admin/passwort-vergessen">Neuen Link anfordern</a>
+        </p>
+      </>
+    ) : (
+      <>
+        <p class="auth-intro">
+          {invite ? `Hallo ${user.name}, lege ein Passwort für deinen Zugang fest.` : `Lege ein neues Passwort für ${user.email} fest.`}
+        </p>
+        <form method="post" class="auth-form">
+          <input type="email" name="username" autocomplete="username" value={user.email} hidden />
+          <div class="field">
+            <label class="field-label" for="password">
+              Neues Passwort
+            </label>
+            <span class="field-help" id="password-hint">
+              Mindestens 10 Zeichen. Ein Satz aus mehreren Wörtern ist sicher und gut zu merken.
+            </span>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="10"
+              required
+              autofocus
+              aria-invalid={error ? 'true' : undefined}
+              aria-describedby={error ? 'password-hint password-error' : 'password-hint'}
+            />
+            {error && (
+              <p class="field-error" id="password-error">
+                {error}
+              </p>
+            )}
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">
+            Passwort speichern
+          </button>
+        </form>
+      </>
+    )
+  }
+</AuthLayout>

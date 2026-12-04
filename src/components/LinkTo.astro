@@ -1,0 +1,40 @@
+---
+/**
+ * Link aus einem Inhalts-Feld (z. B. "shop", "/termine", "media:…", "https://…").
+ * Externe Ziele öffnen in einem neuen Tab und werden für Screenreader angekündigt.
+ */
+import { renderContext } from '../server/render';
+
+interface Props {
+  href: string | undefined | null;
+  class?: string;
+  /** Kein Link möglich → Inhalt als <span> ausgeben (statt gar nicht) */
+  fallback?: 'span' | 'none';
+  [key: string]: unknown;
+}
+
+const { href, class: className, fallback = 'none', ...rest } = Astro.props;
+const link = renderContext(Astro.locals).link(href);
+---
+
+{
+  link ? (
+    <a
+      class={className}
+      href={link.href}
+      target={link.external ? '_blank' : undefined}
+      rel={link.external ? 'noopener' : undefined}
+      download={link.download}
+      {...rest}
+    >
+      <slot />
+      {link.external && <span class="sr-only">(öffnet in neuem Tab)</span>}
+    </a>
+  ) : (
+    fallback === 'span' && (
+      <span class={className}>
+        <slot />
+      </span>
+    )
+  )
+}

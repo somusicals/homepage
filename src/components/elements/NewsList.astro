@@ -1,0 +1,29 @@
+---
+import NewsCard from '../NewsCard.astro';
+import { listNews } from '../../server/store';
+
+interface Props {
+  /** 0 = alle */
+  limit: number;
+  hl: 'h2' | 'h3';
+  /** Karten oder kompakte Liste */
+  layout?: string;
+  images?: boolean;
+}
+
+const { limit, hl, layout = 'cards', images = true } = Astro.props;
+const all = listNews();
+const posts = limit > 0 ? all.slice(0, limit) : all;
+---
+
+{
+  posts.length > 0 ? (
+    <div class:list={[layout === 'list' ? 'news-list' : 'grid']}>
+      {posts.map((post) => (
+        <NewsCard post={post} headingLevel={hl} compact={layout === 'list'} image={images} />
+      ))}
+    </div>
+  ) : (
+    <p class="lead">Gerade gibt es keine Neuigkeiten – schau bald wieder vorbei!</p>
+  )
+}

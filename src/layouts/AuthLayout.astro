@@ -1,0 +1,43 @@
+---
+/** Schlichte Seite für Anmeldung, Einrichtung und Passwort-Formulare (ohne JavaScript nutzbar) */
+import '@fontsource-variable/inter';
+import '../styles/admin.css';
+import { getDoc } from '../server/store';
+import { getMedia } from '../server/store';
+import { pickVariant, variantUrl } from '../server/media';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const club = getDoc('site').club;
+const logo = getMedia(getDoc('theme').logo);
+const logoVariant = logo ? pickVariant(logo, 160, 'webp') : undefined;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Pflege-Portal · {club.name}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  </head>
+  <body class="auth">
+    <main class="auth-card">
+      <div class="auth-brand">
+        {logoVariant && <img src={variantUrl(logoVariant.file)} alt="" width="56" height="56" />}
+        <div>
+          <p class="auth-club">{club.name}</p>
+          <p class="auth-sub">Pflege-Portal</p>
+        </div>
+      </div>
+      <h1>{title}</h1>
+      <slot />
+    </main>
+    <p class="auth-foot"><a href="/">← Zur Website</a></p>
+  </body>
+</html>

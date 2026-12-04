@@ -1,0 +1,15 @@
+---
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { todayLocal } from '../../../lib/dates';
+import { newsFields } from '../../../lib/docs';
+import { defaultsFor } from '../../../lib/fields';
+import { adminSeoInfo } from '../../../server/render';
+import { getNewsById } from '../../../server/store';
+
+const isNew = Astro.params.id === 'neu';
+const news = isNew ? null : getNewsById(Number(Astro.params.id));
+if (!isNew && !news) return Astro.redirect('/admin/beitraege');
+const defaults = { ...defaultsFor(newsFields), date: todayLocal(), published: true };
+---
+
+<AdminLayout title={news ? news.title : 'Neuer Beitrag'} app="news-editor" data={{ news, defaults, seo: adminSeoInfo() }} />

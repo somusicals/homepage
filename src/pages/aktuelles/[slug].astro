@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import LinkTo from '../../components/LinkTo.astro';
+import PageView from '../../components/PageView.astro';
+import Video from '../../components/Video.astro';
+import { formatLongDate } from '../../lib/dates';
+import { renderContext } from '../../server/render';
+import { getNewsBySlug, getPageBySlug, isNewsLive } from '../../server/store';
+import { formatDateTime } from '../../lib/dates';
+
+const post = getNewsBySlug(Astro.params.slug ?? '');
+const user = Astro.locals.user;
+const live = post ? isNewsLive(post) : false;
+// Entwürfe und geplante Beiträge sehen nur angemeldete Personen
+const visible = post && (live || user);
+if (!visible) {
+  Astro.response.status = 404;
+  Astro.response.statusText = 'Not Found';
+}
+const ctx = renderContext(Astro.locals);
+const image = post ? ctx.media(post.image) : undefined;
+const hasVideo = Boolean(post?.video.url);
+const placement = post?.videoPlacement ?? 'replace';
+const showImage = image?.kind === 'image' && !(hasVideo && placement === 'replace');
+const status = !post || live ? '' : !post.published ? ' · Entwurf' : ` · geplant für ${formatDateTime(post.publishAt)}`;
+---
+
+{
+  !visible || !post ? (
+    <PageView page={getPageBySlug('404')} />
+  ) : (
+    <BaseLayout title={ctx.t(post.seoTitle || post.title)} description={ctx.t(post.seoDescription || post.teaser)} image={post.image || post.video.poster} imageAlt={post.image ? post.imageAlt : undefined} type="article" noindex={!live}>
+      <article>
+        <header class="page-hero page-hero--plain">
+          <div class="container--narrow stack">
+            <p class="eyebrow">Aktuelles{status}</p>
+            <h1>{ctx.t(post.title)}</h1>
+            <p class="meta">
+              <span>
+                <Icon name="calendar" />
+                <time datetime={post.date}>{formatLongDate(`${post.date}T12:00:00`)}</time>
+              </span>
+            </p>
+          </div>
+        </header>
+
+        {showImage && image && (
+          <div class="container--narrow">
+            <figure class="framed">
+              <Img id={image.id} alt={post.imageAlt} sizes="(min-width: 46rem) 46rem, 100vw" loading="eager" fetchpriority="high" />
+              {image.credit && <figcaption class="credit">Foto: {image.credit}</figcaption>}
+            </figure>
+          </div>
+        )}
+
+        {hasVideo && placement !== 'below-text' && (
+          <div class:list={['container--narrow', { 'after-list': showImage }]}>
+            <Video video={post.video} fallbackPoster={placement === 'replace' ? post.image : undefined} sizes="(min-width: 46rem) 46rem, 100vw" />
+          </div>
+        )}
+
+        <div class="container--narrow section section--tight">
+          <div class="prose" set:html={ctx.html(post.body)} />
+          {hasVideo && placement === 'below-text' && (
+            <div class="after-list">
+              <Video video={post.video} sizes="(min-width: 46rem) 46rem, 100vw" />
+            </div>
+          )}
+          {post.ctaLabel && ctx.link(post.ctaHref) && (
+            <p class="after-list">
+              <LinkTo href={post.ctaHref} class="btn btn--primary">
+                {ctx.t(post.ctaLabel)} <Icon name="arrow-right" />
+              </LinkTo>
+            </p>
+          )}
+          <p class="after-list">
+            <a class="link-arrow" href="/aktuelles">
+              <Icon name="chevron-left" /> Alle Beiträge
+            </a>
+          </p>
+        </div>
+      </article>
+    </BaseLayout>
+  )
+}

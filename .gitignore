@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.data/
+
+# Eigene Inhalte (Vereinsdaten, Fotos, Compose-Ergänzung) – siehe README „Eigene Startinhalte“
+private/

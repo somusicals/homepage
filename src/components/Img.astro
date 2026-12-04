@@ -1,0 +1,46 @@
+---
+/**
+ * Bild aus der Mediathek als <picture> mit AVIF/WebP in mehreren Größen.
+ * Der Bildausschnitt (Fokuspunkt) kommt über die Klasse f-<id> aus /theme.css.
+ */
+import { pickVariant, srcset, variantUrl } from '../server/media';
+import { renderContext } from '../server/render';
+
+interface Props {
+  id: string | undefined | null;
+  /** Leer = Beschreibung aus der Mediathek; null = dekorativ (alt="") */
+  alt?: string | null;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  /** Klasse für das <picture>-Element */
+  class?: string;
+  /** Breite der Fallback-Variante */
+  fallbackWidth?: number;
+}
+
+const { id, alt, sizes = '100vw', loading = 'lazy', fetchpriority, class: className, fallbackWidth = 960 } = Astro.props;
+const media = renderContext(Astro.locals).media(id);
+const isImage = media?.kind === 'image' && media.variants.length > 0;
+const fallback = isImage ? pickVariant(media, fallbackWidth, 'webp') : undefined;
+const altText = alt === null ? '' : alt || media?.alt || '';
+---
+
+{
+  isImage && fallback && (
+    <picture class={className}>
+      <source type="image/avif" srcset={srcset(media, 'avif')} sizes={sizes} />
+      <source type="image/webp" srcset={srcset(media, 'webp')} sizes={sizes} />
+      <img
+        class={`f-${media.id}`}
+        src={variantUrl(fallback.file)}
+        alt={altText}
+        width={media.width ?? undefined}
+        height={media.height ?? undefined}
+        loading={loading}
+        decoding={loading === 'eager' ? 'sync' : 'async'}
+        fetchpriority={fetchpriority}
+      />
+    </picture>
+  )
+}

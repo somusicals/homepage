@@ -1,0 +1,25 @@
+---
+/**
+ * Status-Pille „Vorverkauf läuft“. Der Zustand wird auf dem Server berechnet und
+ * im Browser aktualisiert (falls die Seite aus einem Zwischenspeicher kommt).
+ */
+import { renderContext, saleState } from '../server/render';
+
+interface Props {
+  /** auf normalem Hintergrund statt auf einem Foto */
+  plain?: boolean;
+}
+
+const { plain = false } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const { state, label } = saleState(ctx);
+---
+
+{
+  state !== 'none' && (
+    <p class:list={['status-pill', { 'status-pill--plain': plain }]} data-sale-status data-state={state} data-sale-start={ctx.season.saleStart} data-last-show={ctx.seasonEnd} data-open-until={ctx.lastOpenShow ?? ''}>
+      <span class="status-pill__dot" aria-hidden="true" />
+      <span data-sale-label>{label}</span>
+    </p>
+  )
+}

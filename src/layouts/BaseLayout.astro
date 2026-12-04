@@ -1,0 +1,133 @@
+---
+import '@fontsource-variable/oswald';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/roboto-condensed';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/source-sans-3';
+import '@fontsource-variable/nunito-sans';
+import '@fontsource-variable/open-sans';
+import '@fontsource-variable/lora';
+import '@fontsource/bebas-neue';
+import '@fontsource/anton';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import StandBanner from '../components/StandBanner.astro';
+import { composeTitle } from '../lib/seo';
+import { config } from '../server/config';
+import { ogImageUrl } from '../server/media';
+import { renderContext } from '../server/render';
+import { themeMeta, themeStylesheet } from '../server/themecss';
+
+interface Props {
+  /** Seitentitel (ohne Vereinsname); leer = Startseite */
+  title?: string;
+  /** Vollständiger Titel ohne Zusatz (Startseite) */
+  fullTitle?: string;
+  description?: string;
+  /** Vorschaubild beim Teilen (ID aus der Mediathek) */
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  type?: 'website' | 'article';
+  preview?: boolean;
+}
+
+const ctx = renderContext(Astro.locals);
+const { site, season, seo } = ctx;
+const { title, description: desc, image, imageAlt, jsonLd = [], type = 'website', preview = false } = Astro.props;
+const fullTitle = Astro.props.fullTitle || (title ? composeTitle(title, ctx.t(seo.titles.suffix) || site.club.name, seo.titles.separator) : ctx.t(seo.titles.home) || site.club.legalName);
+const description = desc || ctx.t(seo.defaults.description);
+// Vorschau (auch eines geplanten Stands) und „ganze Website verbergen“ nie in Suchmaschinen
+const noindex = Astro.props.noindex || preview || Boolean(ctx.stand) || seo.indexing.noindex;
+
+const shareMedia = [image, seo.defaults.shareImage, season.poster].map((id) => ctx.media(id)).find((m) => m?.kind === 'image');
+const share = ogImageUrl(shareMedia);
+const shareAlt = (shareMedia && (shareMedia.id === image ? imageAlt : '')) || shareMedia?.alt || '';
+const canonical = new URL(Astro.url.pathname, config.siteUrl).href;
+const theme = themeMeta();
+const stylesheet = themeStylesheet();
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'PerformingGroup',
+  name: site.club.legalName,
+  alternateName: site.club.name,
+  url: `${config.siteUrl}/`,
+  logo: `${config.siteUrl}/icon-512.png`,
+  foundingDate: site.club.foundingYear || undefined,
+  email: site.club.email || undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.zip,
+    addressLocality: site.address.city,
+    addressCountry: 'DE',
+  },
+  sameAs: site.social.map((s) => s.url),
+};
+const structured = [...(seo.indexing.organization ? [organization] : []), ...jsonLd];
+---
+
+<!doctype html>
+<html lang="de" data-theme-default={theme.mode} data-theme-switchable={theme.allowToggle ? 'on' : 'off'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content={theme.mode} />
+    <meta name="theme-color" content={theme.colors[theme.mode]} data-dark={theme.colors.dark} data-light={theme.colors.light} />
+    <script is:inline src="/theme-init.js"></script>
+    <link rel="stylesheet" href={`/theme.css?v=${stylesheet.hash}`} />
+
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {seo.verification.google && <meta name="google-site-verification" content={seo.verification.google} />}
+    {seo.verification.bing && <meta name="msvalidate.01" content={seo.verification.bing} />}
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/calendar" href="/termine.ics" title="Termine als Kalender" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={site.club.legalName} />
+    <meta property="og:title" content={title || fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    {
+      share && (
+        <>
+          <meta property="og:image" content={new URL(share.url, config.siteUrl).href} />
+          <meta property="og:image:width" content={String(share.width)} />
+          <meta property="og:image:height" content={String(share.height)} />
+          {shareAlt && <meta property="og:image:alt" content={shareAlt} />}
+        </>
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {structured.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body class:list={{ 'is-preview': preview }}>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    {ctx.stand && !preview && <StandBanner stand={ctx.stand} />}
+    <Header />
+    <main id="inhalt" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Lightbox />
+    <slot name="after" />
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

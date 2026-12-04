@@ -1,0 +1,28 @@
+---
+import AdminForbidden from '../../components/AdminForbidden.astro';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { docMeta } from '../../lib/docs';
+import type { Obj } from '../../lib/fields';
+import { listBackups, runningTask, scheduleState } from '../../server/backup';
+import { keySource } from '../../server/secret';
+import { docUpdatedAt, getDoc } from '../../server/store';
+import { maskSecrets } from '../../server/validate';
+
+const user = Astro.locals.user!;
+const allowed = user.role === 'admin';
+if (!allowed) {
+  Astro.response.status = 403;
+  Astro.response.statusText = 'Forbidden';
+}
+const data = allowed
+  ? {
+      settings: maskSecrets(docMeta.backup.fields, getDoc('backup') as unknown as Obj),
+      updatedAt: docUpdatedAt('backup'),
+      list: { ...(await listBackups()), running: runningTask(), lastRun: scheduleState(), keySource: keySource() },
+    }
+  : undefined;
+---
+
+<AdminLayout title="Sicherung" app={allowed ? 'backups' : undefined} data={data}>
+  {!allowed && <AdminForbidden />}
+</AdminLayout>

@@ -1,0 +1,59 @@
+---
+/** Kleine Auswahl an Fotos, z. B. auf der Startseite */
+import Img from '../Img.astro';
+import { renderContext } from '../../server/render';
+import { pickVariant, variantUrl } from '../../server/media';
+import type { Element } from '../../lib/blocks';
+import { arr, num, str } from '../../lib/fields';
+
+interface Props {
+  el: Element;
+  /** Klick auf ein Foto: Ziel öffnen, Großansicht oder nichts */
+  click: string;
+  layout: string;
+}
+
+const { el, click, layout } = Astro.props;
+const ctx = renderContext(Astro.locals);
+let ids = arr<string>(el.images).filter((id) => ctx.media(id)?.kind === 'image');
+if (ids.length === 0) {
+  // Automatisch: abwechselnd die ersten Fotos der Alben
+  const albums = ctx.gallery.albums.map((a) => a.images.filter((id) => ctx.media(id)?.kind === 'image'));
+  const count = num(el.count, 5);
+  for (let round = 0; ids.length < count && albums.some((a) => a.length > round); round++) {
+    for (const a of albums) if (a[round] && ids.length < count) ids.push(a[round]);
+  }
+}
+const link = click === 'link' ? ctx.link(str(el.href)) : null;
+const featured = layout !== 'grid';
+const group = `galerie-${el._id}`;
+const sizesFor = (i: number) => (featured && i === 0 ? '(min-width: 48rem) 50vw, 100vw' : '(min-width: 72rem) 25vw, 50vw');
+const large = (id: string) => {
+  const m = ctx.media(id);
+  const v = m ? pickVariant(m, 1920, 'webp') : undefined;
+  return v ? variantUrl(v.file) : undefined;
+};
+---
+
+{
+  ids.length > 0 && (
+    <ul class:list={['gallery', { 'gallery--featured': featured }]}>
+      {ids.map((id, i) => (
+        <li class="gallery__item reveal">
+          {click === 'lightbox' ? (
+            <a href={large(id)} data-lightbox={group} data-lightbox-title="Galerie" data-credit={ctx.media(id)?.credit || undefined}>
+              <Img id={id} sizes={sizesFor(i)} fallbackWidth={480} />
+              <span class="sr-only">– vergrößern</span>
+            </a>
+          ) : link ? (
+            <a href={link.href}>
+              <Img id={id} sizes={sizesFor(i)} fallbackWidth={480} />
+            </a>
+          ) : (
+            <Img id={id} sizes={sizesFor(i)} fallbackWidth={480} />
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}

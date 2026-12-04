@@ -1,0 +1,43 @@
+---
+/** Reihe von Buttons aus einem Inhalts-Feld */
+import Icon from './Icon.astro';
+import LinkTo from './LinkTo.astro';
+import { renderContext } from '../server/render';
+
+type Item = { _id?: string; label?: string; href?: string; style?: string; icon?: string };
+
+interface Props {
+  items: unknown;
+  /** auf einem Foto (Titelbild) → helle Zweitbuttons */
+  onImage?: boolean;
+  small?: boolean;
+  class?: string;
+}
+
+const { items, onImage = false, small = false, class: className } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const list = (Array.isArray(items) ? (items as Item[]) : []).filter((b) => b.label && ctx.link(b.href));
+
+const cls = (style: string | undefined) => {
+  if (style === 'link') return 'link-arrow';
+  const parts = ['btn'];
+  if (style === 'primary') parts.push('btn--primary');
+  else if (onImage) parts.push('btn--on-image');
+  if (small) parts.push('btn--small');
+  return parts.join(' ');
+};
+---
+
+{
+  list.length > 0 && (
+    <div class:list={['cluster', className]}>
+      {list.map((b) => (
+        <LinkTo href={b.href} class={cls(b.style)}>
+          {b.style !== 'link' && b.icon && <Icon name={b.icon} />}
+          {ctx.t(b.label)}
+          {b.style === 'link' && <Icon name={b.icon || 'arrow-right'} />}
+        </LinkTo>
+      ))}
+    </div>
+  )
+}

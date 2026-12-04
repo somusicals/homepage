@@ -1,0 +1,78 @@
+---
+import Icon from '../Icon.astro';
+import { renderContext } from '../../server/render';
+
+interface Props {
+  note?: string;
+}
+
+const { note } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const { shows, premiere, site } = ctx;
+const now = Date.now();
+---
+
+{
+  shows.length > 0 ? (
+    <ul class="dates">
+      {shows.map((show) => {
+        const past = Date.parse(show.start) + 4 * 3600_000 < now;
+        const external = !show.href.startsWith(ctx.shopUrl) && /^https?:/.test(show.href);
+        return (
+          <li class="date-card reveal" data-show-start={show.start} data-past={past ? '' : undefined}>
+            <div class="date-card__day" aria-hidden="true">
+              <b>{show.day}</b>
+              <span>{show.monthShort}</span>
+            </div>
+            <div class="date-card__info">
+              {premiere && show.start === premiere.start && <span class="premiere-tag">Premiere</span>}
+              <strong>
+                <time datetime={show.start}>
+                  {show.weekday}, {show.day}. {show.month} {show.year}
+                </time>
+              </strong>
+              <span class="meta">
+                <span>
+                  <Icon name="clock" /> {show.time}
+                </span>
+                {site.venue.name && (
+                  <span>
+                    <Icon name="pin" />{' '}
+                    {ctx.venueMap ? (
+                      <a class="venue-link" href={ctx.venueMap} target="_blank" rel="noopener">
+                        {site.venue.name}
+                        <span class="sr-only"> (Karte, öffnet in neuem Tab)</span>
+                      </a>
+                    ) : (
+                      site.venue.name
+                    )}
+                  </span>
+                )}
+              </span>
+              {show.note && <span class="muted">{show.note}</span>}
+            </div>
+            <div class="date-card__action">
+              {show.soldOut ? (
+                <span class="btn btn--small" aria-disabled="true">
+                  Ausverkauft
+                </span>
+              ) : (
+                <a class="btn btn--primary btn--small" href={show.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                  <Icon name="ticket" />
+                  Tickets
+                  <span class="sr-only">
+                    für {show.weekday}, {show.day}. {show.month}
+                    {external && ' (öffnet in neuem Tab)'}
+                  </span>
+                </a>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  ) : (
+    <p class="lead">Die neuen Termine stehen bald fest – schau bald wieder vorbei!</p>
+  )
+}
+{shows.length > 0 && note && <p class="muted after-list">{note}</p>}

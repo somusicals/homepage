@@ -1,0 +1,14 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { docMeta } from '../../lib/docs';
+import { listReleases, STAND_DOCS } from '../../server/releases';
+import { listPages } from '../../server/store';
+
+const user = Astro.locals.user!;
+const pages = listPages()
+  .filter((p) => p.system !== 'notfound')
+  .map((p) => ({ id: p.id, title: p.title, slug: p.slug, hidden: p.status === 'hidden', hasDraft: p.draft !== null }));
+const docs = STAND_DOCS.map((key) => ({ key, title: docMeta[key].title, allowed: !docMeta[key].adminOnly || user.role === 'admin' }));
+---
+
+<AdminLayout title="Geplante Stände" app="releases" data={{ releases: listReleases(), pages, docs, isAdmin: user.role === 'admin' }} />

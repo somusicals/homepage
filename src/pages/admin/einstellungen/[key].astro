@@ -1,0 +1,48 @@
+---
+import AdminForbidden from '../../../components/AdminForbidden.astro';
+import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { docMeta, isDocKey } from '../../../lib/docs';
+import type { Obj } from '../../../lib/fields';
+import { contactAvailable } from '../../../server/contact';
+import { smtpConfigured } from '../../../server/mail';
+import { getRelease, getReleaseDoc, isStandDoc, standOptions } from '../../../server/releases';
+import { adminSeoInfo } from '../../../server/render';
+import { docUpdatedAt, getDoc } from '../../../server/store';
+import { maskSecrets } from '../../../server/validate';
+
+const key = Astro.params.key ?? '';
+if (key === 'theme') return Astro.redirect('/admin/design');
+if (key === 'backup') return Astro.redirect('/admin/sicherung');
+if (!isDocKey(key)) return Astro.redirect('/admin');
+const user = Astro.locals.user!;
+const meta = docMeta[key];
+const allowed = !meta.adminOnly || user.role === 'admin';
+if (!allowed) {
+  Astro.response.status = 403;
+  Astro.response.statusText = 'Forbidden';
+}
+
+// ?stand=<id>: die Fassung dieser Einstellung in einem geplanten Stand bearbeiten
+const standId = Number(Astro.url.searchParams.get('stand'));
+const release = standId && isStandDoc(key) ? getRelease(standId) : undefined;
+const standDoc = release && isStandDoc(key) ? getReleaseDoc(release.id, key) : undefined;
+if (standId && !standDoc) return Astro.redirect('/admin/staende');
+
+const data = allowed
+  ? {
+      docKey: key,
+      value: standDoc ? standDoc.value : maskSecrets(meta.fields, getDoc(key) as unknown as Obj),
+      updatedAt: standDoc ? release!.updatedAt : docUpdatedAt(key),
+      smtpReady: smtpConfigured(),
+      contactReady: contactAvailable(),
+      userEmail: user.email,
+      stand: standDoc ? { id: release!.id, name: release!.name, rev: standDoc.rev, editable: release!.status !== 'published' } : undefined,
+      seo: key === 'seo' ? adminSeoInfo() : undefined,
+      stands: isStandDoc(key) ? standOptions({ key }) : undefined,
+    }
+  : undefined;
+---
+
+<AdminLayout title={standDoc ? `${meta.title} – Stand „${release!.name}“` : meta.title} app={allowed ? 'doc' : undefined} data={data}>
+  {!allowed && <AdminForbidden />}
+</AdminLayout>

@@ -1,0 +1,73 @@
+---
+/**
+ * YouTube-Video mit Zwei-Klick-Lösung: Bis zum Klick auf „Abspielen“ wird nichts von YouTube geladen
+ * (das Vorschaubild liegt in der eigenen Mediathek). Erst dann entsteht der Player von youtube-nocookie.com.
+ * Wer „YouTube-Videos immer erlauben“ wählt, bekommt die Player künftig direkt (gespeichert nur im Browser).
+ */
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import LinkTo from './LinkTo.astro';
+import { renderContext } from '../server/render';
+import { youtubeEmbedUrl, youtubeId, youtubeStart, youtubeWatchUrl } from '../lib/video';
+import { obj, str } from '../lib/fields';
+
+interface Props {
+  video: { url?: unknown; poster?: unknown; title?: unknown } | undefined;
+  /** Vorschaubild, wenn das Video keins hat (z. B. das Bild des Beitrags) */
+  fallbackPoster?: string;
+  caption?: string;
+  sizes?: string;
+  /** Platzhalter zeigen, wenn noch keine Adresse eingetragen ist (Vorschau im Editor) */
+  preview?: boolean;
+}
+
+const { video, fallbackPoster, caption, sizes = '(min-width: 72rem) 72rem, 100vw', preview = false } = Astro.props;
+const ctx = renderContext(Astro.locals);
+const url = str(video?.url);
+const id = youtubeId(url);
+const title = str(video?.title) || 'Video';
+const posterId = [str(video?.poster), fallbackPoster].find((m) => m && ctx.media(m)?.kind === 'image');
+const settings = obj(ctx.elements.video);
+const notice = ctx.t(str(settings.notice));
+const privacy = ctx.link(str(settings.privacyLink));
+const remember = settings.remember !== false;
+---
+
+{
+  id ? (
+    <figure class="video reveal">
+      <div class="video__frame" data-video={youtubeEmbedUrl(id, youtubeStart(url))} data-video-title={title}>
+        {posterId ? <Img id={posterId} alt={null} class="video__poster" sizes={sizes} /> : <div class="video__poster video__poster--plain" />}
+        <div class="video__consent">
+          <button type="button" class="video__play" data-video-play>
+            <Icon name="play" />
+            <span>
+              Video abspielen<span class="sr-only">: {title}</span>
+            </span>
+          </button>
+          <div class="video__note">
+            <p>
+              {notice}{' '}
+              {privacy && (
+                <LinkTo href={str(settings.privacyLink)}>Mehr erfahren</LinkTo>
+              )}
+            </p>
+            {remember && (
+              <label class="video__remember">
+                <input type="checkbox" data-video-remember />
+                YouTube-Videos immer erlauben
+              </label>
+            )}
+            <a class="video__external" href={youtubeWatchUrl(id)} target="_blank" rel="noopener">
+              Auf YouTube ansehen <Icon name="external" />
+              <span class="sr-only"> (öffnet in neuem Tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      {caption && <figcaption class="caption">{caption}</figcaption>}
+    </figure>
+  ) : (
+    preview && <p class="preview-hidden">Video – noch keine YouTube-Adresse eingetragen</p>
+  )
+}

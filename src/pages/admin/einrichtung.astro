@@ -1,0 +1,115 @@
+---
+/**
+ * Ersteinrichtung: Der erste Administrator-Zugang wird mit dem Einrichtungscode aus dem Server-Log angelegt.
+ */
+import AuthLayout from '../../layouts/AuthLayout.astro';
+import { AuthError, checkSetupCode, createSession, createUser, passwordProblem, userCount } from '../../server/auth';
+import { allow } from '../../server/ratelimit';
+import { clientIp, readForm } from '../../server/request';
+import { setSessionCookie } from '../../server/session';
+
+if (userCount() > 0) return Astro.redirect(Astro.locals.user ? '/admin' : '/admin/anmelden');
+
+const errors: Record<string, string> = {};
+let general = '';
+const values = { name: '', email: '' };
+
+if (Astro.request.method === 'POST') {
+  const form = await readForm(Astro.request, 16 * 1024);
+  const field = (n: string) => String(form.get(n) ?? '').trim();
+  values.name = field('name').slice(0, 80);
+  values.email = field('email').toLowerCase().slice(0, 200);
+  const password = String(form.get('password') ?? '');
+  const ip = clientIp(Astro.request, Astro.clientAddress);
+
+  if (!allow(`setup:${ip}`, 10, 15 * 60 * 1000)) {
+    general = 'Zu viele Versuche. Bitte warte 15 Minuten.';
+  } else {
+    if (!checkSetupCode(field('code'))) errors.code = 'Der Einrichtungscode stimmt nicht. Du findest ihn im Log des Servers.';
+    if (!values.name) errors.name = 'Bitte gib deinen Namen ein.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.email = 'Bitte gib eine E-Mail-Adresse im Format name@beispiel.de ein.';
+    const problem = passwordProblem(password);
+    if (problem) errors.password = problem;
+  }
+
+  if (!general && Object.keys(errors).length === 0) {
+    try {
+      const user = await createUser({ name: values.name, email: values.email, role: 'admin', password }, null);
+      setSessionCookie(Astro.cookies, createSession(user.id, Astro.request.headers.get('user-agent') ?? ''));
+      return Astro.redirect('/admin?willkommen=1', 303);
+    } catch (err) {
+      if (!(err instanceof AuthError)) throw err;
+      general = err.message;
+    }
+  }
+  Astro.response.status = 400;
+  Astro.response.statusText = 'Bad Request';
+}
+
+const invalid = (name: string) => (errors[name] ? 'true' : undefined);
+const describedBy = (name: string, hint?: string) => [hint, errors[name] ? `${name}-error` : ''].filter(Boolean).join(' ') || undefined;
+---
+
+<AuthLayout title="Pflege-Portal einrichten">
+  <p class="auth-intro">
+    Lege hier den ersten Zugang an. Er bekommt Administrator-Rechte und kann später weitere Personen einladen.
+  </p>
+  {general && <p class="auth-error" role="alert">{general}</p>}
+  {Object.keys(errors).length > 0 && <p class="auth-error" role="alert">Bitte prüfe die markierten Angaben.</p>}
+  <form method="post" class="auth-form">
+    <div class="field">
+      <label class="field-label" for="code">Einrichtungscode</label>
+      <span class="field-help" id="code-hint">Steht beim Start des Servers im Log, z. B. „AB12-CD34-EF56“.</span>
+      <input
+        id="code"
+        name="code"
+        type="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        required
+        aria-invalid={invalid('code')}
+        aria-describedby={describedBy('code', 'code-hint')}
+        autofocus
+      />
+      {errors.code && <p class="field-error" id="code-error">{errors.code}</p>}
+    </div>
+    <div class="field">
+      <label class="field-label" for="name">Dein Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required value={values.name} aria-invalid={invalid('name')} aria-describedby={describedBy('name')} />
+      {errors.name && <p class="field-error" id="name-error">{errors.name}</p>}
+    </div>
+    <div class="field">
+      <label class="field-label" for="email">E-Mail-Adresse</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="username"
+        autocapitalize="none"
+        spellcheck="false"
+        required
+        value={values.email}
+        aria-invalid={invalid('email')}
+        aria-describedby={describedBy('email')}
+      />
+      {errors.email && <p class="field-error" id="email-error">{errors.email}</p>}
+    </div>
+    <div class="field">
+      <label class="field-label" for="password">Passwort</label>
+      <span class="field-help" id="password-hint">Mindestens 10 Zeichen. Ein Satz aus mehreren Wörtern ist sicher und gut zu merken.</span>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="10"
+        required
+        aria-invalid={invalid('password')}
+        aria-describedby={describedBy('password', 'password-hint')}
+      />
+      {errors.password && <p class="field-error" id="password-error">{errors.password}</p>}
+    </div>
+    <button class="btn btn--primary btn--block" type="submit">Zugang anlegen</button>
+  </form>
+</AuthLayout>

@@ -1,0 +1,8 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { sessionCount } from '../../server/auth';
+
+const user = Astro.locals.user!;
+---
+
+<AdminLayout title="Mein Konto" app="account" data={{ user, sessions: sessionCount(user.id) }} />

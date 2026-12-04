@@ -1,0 +1,35 @@
+# Vereins-Homepage als eigener Container (Node-Server mit Pflege-Portal unter /admin).
+# Lokal testen:   docker compose up -d --build   →  http://localhost:8090
+#                 Einrichtungscode für das Pflege-Portal: docker compose logs homepage
+# Beim ersten Start wird die Demo-Seite aus seed/ eingespielt – eigene Startinhalte: README „Eigene Startinhalte“.
+# Produktion: siehe docs/DEPLOYMENT.md (Reverse Proxy, Sicherung)
+
+name: vereins-homepage
+
+services:
+  homepage:
+    build: .
+    # Fertiges Image statt eigenem Build: HOMEPAGE_IMAGE in .env setzen (siehe .env.example)
+    image: ${HOMEPAGE_IMAGE:-vereins-homepage:latest}
+    container_name: vereins-homepage
+    restart: unless-stopped
+    environment:
+      SITE_URL: ${SITE_URL:-http://localhost:8090}
+      SHOP_URL: ${SHOP_URL:-}
+      TRUST_PROXY: ${TRUST_PROXY:-private}
+      APP_SECRET: ${APP_SECRET:-}
+    ports:
+      - '127.0.0.1:${HOMEPAGE_PORT:-8090}:8080'
+    volumes:
+      # Datenbank, hochgeladene Bilder/PDFs, Schlüssel und lokale Sicherungen – das muss gesichert werden!
+      - homepage-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  homepage-data:
